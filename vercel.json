@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "^/chennai-drop-taxi/?$",
+      "source": "/chennai-drop-taxi",
       "destination": "/chennai-drop-taxi/index.html"
     },
     {
-      "source": "^/services/([^/]+)/?$",
-      "destination": "/services/$1/index.html"
+      "source": "/services/:slug",
+      "destination": "/services/:slug/index.html"
     },
     {
       "source": "/(.*)",
