@@ -1,12 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "routes": [
+  "rewrites": [
     {
-      "handle": "filesystem"
+      "source": "^/chennai-drop-taxi/?$",
+      "destination": "/chennai-drop-taxi/index.html"
     },
     {
-      "src": "/(.*)",
-      "dest": "/"
+      "source": "^/services/([^/]+)/?$",
+      "destination": "/services/$1/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
     }
   ],
   "headers": [
