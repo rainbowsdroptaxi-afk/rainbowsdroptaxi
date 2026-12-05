@@ -204,4 +204,34 @@
   });
 })();
 </script>
+
+<script id="rainbows-faq-runtime-fix">
+(function () {
+  var faqMarkup = "<section class=\"seo-content-section py-5\" aria-labelledby=\"chennai-drop-taxi-faq\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-10 mx-auto\"><div class=\"content-card\"><h2 id=\"chennai-drop-taxi-faq\">Chennai Drop Taxi – Frequently Asked Questions</h2>\n<h3>What is a Chennai drop taxi?</h3><p>A Chennai drop taxi is an outstation cab for a one-way journey. You pay for the booked journey to your destination, rather than an unused return trip. Confirm the complete fare with the booking team before travel.</p>\n<h3>Can I book a one-way taxi from Chennai to Bangalore, Coimbatore or Madurai?</h3><p>Yes. You can request one-way trips from Chennai to Bangalore, Coimbatore, Madurai, Trichy, Vellore, Salem, Pondicherry and other destinations. Choose a route above or enter your destination in the booking form.</p>\n<h3>Which Chennai areas can I request pickup from?</h3><p>You can request pickup from locations such as Anna Nagar, T Nagar, Velachery, Tambaram, Porur, Guindy, OMR, ECR, Ambattur, Avadi, Pallavaram and Chennai Airport. Exact pickup coverage and availability are confirmed when you enquire.</p>\n<h3>Can I arrange a Chennai Airport pickup?</h3><p>You can request a pickup from Chennai International Airport. Share your flight number, arrival date and time, destination and passenger details so the team can confirm availability and pickup arrangements.</p>\n<h3>How do I get the fare for a Chennai drop taxi?</h3><p>Enter your pickup, destination, travel date and pickup time in the booking form and submit a fare-estimation request. The booking team will confirm vehicle availability and the fare before you finalise the booking.</p>\n<h3>Are tolls, parking and other charges included in the fare?</h3><p>The inclusions can depend on the route and trip. Ask for a fare breakup and confirm applicable tolls, parking, permits, driver allowance, waiting charges and any other costs before confirming.</p>\n<h3>Which vehicles are available for Chennai outstation trips?</h3><p>Sedan and SUV options may be available depending on the route, date and passenger or luggage requirements. Contact the team to confirm the suitable vehicle and availability for your journey.</p>\n<h3>How can I book or contact Rainbows Drop Taxi?</h3><p>Submit your trip details using the booking form, call <a href=\"tel:+916383802295\">+91 6383802295</a> or <a href=\"tel:+916381512408\">+91 6381512408</a>, or <a href=\"https://wa.me/916383802295?text=Hello%2C%20I%20need%20a%20Chennai%20drop%20taxi%20quotation.\" target=\"_blank\" rel=\"noopener noreferrer\">message the booking team on WhatsApp</a>. Confirm the vehicle, final fare and pickup details before travel.</p>\n<div class=\"text-center mt-4\"><a class=\"btn btn-primary\" href=\"tel:+916383802295\">Call to Book Your Chennai Drop Taxi</a> <a class=\"btn btn-success\" href=\"https://wa.me/916383802295?text=Hello%2C%20I%20need%20a%20Chennai%20drop%20taxi%20quotation.\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp Now</a></div>\n</div></div></div></div></section>";
+  function mountChennaiFaq() {
+    var root = document.querySelector('app-root');
+    var footer = root && root.querySelector('app-footer');
+    if (!root || !footer) return false;
+    var existing = root.querySelector('#chennai-drop-taxi-faq');
+    if (existing) {
+      var existingSection = existing.closest('section');
+      if (existingSection) existingSection.remove();
+    }
+    var holder = document.createElement('template');
+    holder.innerHTML = faqMarkup;
+    footer.parentNode.insertBefore(holder.content, footer);
+    return true;
+  }
+  window.addEventListener('load', function () {
+    if (!mountChennaiFaq()) {
+      var attempts = 0;
+      var retry = window.setInterval(function () {
+        attempts++;
+        if (mountChennaiFaq() || attempts >= 20) window.clearInterval(retry);
+      }, 250);
+    }
+  });
+})();
+</script>
+
 </body></html>
