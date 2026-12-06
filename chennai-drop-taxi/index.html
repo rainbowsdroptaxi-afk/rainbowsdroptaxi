@@ -165,6 +165,20 @@ body .routes-list-section a.route-card .route-arrow { display:block !important; 
   body .routes-list-section .section-header h2 { font-size:2rem !important; line-height:1.2 !important; }
   body .routes-list-section .section-header p { font-size:1rem !important; line-height:1.6 !important; }
 }
+
+/* Use text glyphs instead of icon-font glyphs to avoid blank icons on mobile */
+body .routes-list-section a.route-card .route-icon i,
+body .routes-list-section a.route-card .route-arrow i { display:none !important; }
+body .routes-list-section a.route-card .route-icon::before {
+  content:"⌖" !important; display:block !important; font-family:Arial,sans-serif !important;
+  font-size:25px !important; line-height:1 !important; font-weight:600 !important; color:#243b9b !important;
+}
+body .routes-list-section a.route-card .route-arrow::before {
+  content:"→" !important; display:inline-block !important; font-family:Arial,sans-serif !important;
+  font-size:23px !important; line-height:1 !important; font-weight:600 !important; color:#243b9b !important;
+}
+body .routes-list-section .section-header { margin-bottom:32px !important; }
+body .routes-list-section .row.g-3 { row-gap:16px !important; }
 </style>
 </head>
 
