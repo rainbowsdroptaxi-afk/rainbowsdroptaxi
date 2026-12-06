@@ -253,17 +253,20 @@
   function start() {
     if (mountExtraContent()) return;
     var attempts = 0;
+    var observer = new MutationObserver(function () {
+      if (mountExtraContent()) observer.disconnect();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
     var timer = window.setInterval(function () {
       attempts++;
-      if (mountExtraContent() || attempts >= 40) window.clearInterval(timer);
+      if (mountExtraContent() || attempts >= 40) {
+        window.clearInterval(timer);
+        observer.disconnect();
+      }
     }, 250);
   }
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });
-  var observer = new MutationObserver(function () {
-    if (mountExtraContent()) observer.disconnect();
-  });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 <script id="rainbows-faq-runtime-fix">
