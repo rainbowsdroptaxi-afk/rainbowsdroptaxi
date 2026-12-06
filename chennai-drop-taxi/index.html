@@ -222,8 +222,20 @@
       }
     });
   }
-  cleanChennaiHeroSubtitle();
-  var observer = new MutationObserver(cleanChennaiHeroSubtitle);
+  function cleanChennaiBenefitSuffix() {
+    document.querySelectorAll(".city-detail-page ul li:first-child").forEach(function (item) {
+      var lastNode = item.lastChild;
+      if (lastNode && lastNode.nodeType === 3) {
+        lastNode.nodeValue = (lastNode.nodeValue || "").replace(/(?:undefined)+\s*$/, "");
+      }
+    });
+  }
+  function cleanChennaiPageText() {
+    cleanChennaiHeroSubtitle();
+    cleanChennaiBenefitSuffix();
+  }
+  cleanChennaiPageText();
+  var observer = new MutationObserver(cleanChennaiPageText);
   observer.observe(document.documentElement, {
     childList: true,
     characterData: true,
