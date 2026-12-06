@@ -139,6 +139,33 @@
   .city-detail-page .routes-list-section .section-header h2 { font-size: clamp(1.65rem, 5.8vw, 2rem) !important; line-height: 1.2 !important; }
 }
 </style>
+<style id="chennai-route-card-static-fix">
+/* Chennai route cards: static stylesheet so it applies before Angular hydration */
+body .routes-list-section .row.g-3 > div[class*="col-"] { display:flex !important; align-items:stretch !important; margin-bottom:0 !important; }
+body .routes-list-section a.route-card {
+  box-sizing:border-box !important; display:flex !important; flex-direction:row !important;
+  align-items:center !important; justify-content:space-between !important; gap:14px !important;
+  width:100% !important; min-height:78px !important; height:auto !important;
+  padding:16px 18px !important; margin:0 !important; overflow:visible !important;
+  background:#fff !important; border:1px solid #dfe5f0 !important; border-radius:14px !important;
+  color:#101b70 !important; text-decoration:none !important;
+  box-shadow:0 4px 14px rgba(20,35,90,.08) !important;
+}
+body .routes-list-section a.route-card .route-icon {
+  display:flex !important; flex:0 0 42px !important; align-items:center !important; justify-content:center !important;
+  width:42px !important; height:42px !important; border-radius:50% !important;
+  background:#eef2ff !important; color:#111b78 !important; font-size:18px !important;
+}
+body .routes-list-section a.route-card .route-details { display:block !important; flex:1 1 auto !important; min-width:0 !important; }
+body .routes-list-section a.route-card .route-details h5 { display:block !important; margin:0 0 5px !important; color:#101b70 !important; font-size:1.05rem !important; line-height:1.35 !important; }
+body .routes-list-section a.route-card .route-details .service-tag { display:inline-block !important; color:#667085 !important; font-size:.92rem !important; line-height:1.35 !important; }
+body .routes-list-section a.route-card .route-arrow { display:block !important; flex:0 0 auto !important; color:#111b78 !important; font-size:16px !important; }
+@media(max-width:767.98px) {
+  body .routes-list-section a.route-card { min-height:72px !important; padding:14px 15px !important; }
+  body .routes-list-section .section-header h2 { font-size:2rem !important; line-height:1.2 !important; }
+  body .routes-list-section .section-header p { font-size:1rem !important; line-height:1.6 !important; }
+}
+</style>
 </head>
 
 <body>
