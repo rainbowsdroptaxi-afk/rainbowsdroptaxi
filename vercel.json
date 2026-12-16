@@ -38,6 +38,14 @@
       "destination": "/neyveli-to-chennai-taxi/index.html"
     },
     {
+      "source": "/panruti-to-chennai-taxi",
+      "destination": "/panruti-to-chennai-taxi/index.html"
+    },
+    {
+      "source": "/panruti-to-chennai-taxi/",
+      "destination": "/panruti-to-chennai-taxi/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
@@ -217,6 +225,23 @@
     },
     {
       "source": "/neyveli-to-chennai-taxi",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/panruti-to-chennai-taxi",
       "headers": [
         {
           "key": "Cache-Control",
