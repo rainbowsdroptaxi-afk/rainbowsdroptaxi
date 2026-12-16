@@ -22,6 +22,14 @@
       "destination": "/services/:slug/index.html"
     },
     {
+      "source": "/popular-routes-tamil-nadu",
+      "destination": "/popular-routes-tamil-nadu/index.html"
+    },
+    {
+      "source": "/popular-routes-tamil-nadu/",
+      "destination": "/popular-routes-tamil-nadu/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
@@ -167,6 +175,23 @@
     },
     {
       "source": "/main.chennai-drop-taxi-seo.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/popular-routes-tamil-nadu",
       "headers": [
         {
           "key": "Cache-Control",
