@@ -48,6 +48,18 @@
     {
       "source": "/(.*)",
       "destination": "/"
+    },
+    {
+      "source": "/luggage-policy",
+      "destination": "/luggage-policy/index.html"
+    },
+    {
+      "source": "/luggage-policy/",
+      "destination": "/luggage-policy/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
     }
   ],
   "headers": [
