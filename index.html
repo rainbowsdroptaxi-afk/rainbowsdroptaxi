@@ -216,6 +216,31 @@
       app-home .hero-btn.rdt-keep-hero-actions-after-booking { margin:10px 0 14px!important; gap:10px!important; }
       app-home .hero-btn.rdt-keep-hero-actions-after-booking a { min-height:48px!important; padding:10px 16px!important; }
     }
+  <style id="rdt-mobile-booking-compact">
+    /* Slightly more compact booking card on phones; keep every field and control readable. */
+    @media (max-width: 767px) {
+      app-home .hero-section.hs-1 .hero-img { margin-left:2px!important; margin-right:2px!important; }
+      app-home .filter-wrapper { padding:10px!important; margin-bottom:8px!important; }
+      app-home .filter-wrapper .filter-tab-list { gap:6px!important; margin-bottom:9px!important; }
+      app-home .filter-wrapper .filter-tab-list .tab-item { padding:6px 3px!important; min-height:44px!important; font-size:12px!important; }
+      app-home .filter-wrapper .compact-form { padding:9px!important; }
+      app-home .filter-wrapper .trip-type-toggle { margin-bottom:10px!important; }
+      app-home .filter-wrapper .compact-group { min-height:54px!important; padding:5px 8px!important; }
+      app-home .filter-wrapper .compact-group.location-group { padding-left:23px!important; }
+      app-home .filter-wrapper .compact-label { font-size:10px!important; line-height:1.15!important; }
+      app-home .filter-wrapper .compact-input { min-height:34px!important; height:34px!important; font-size:13px!important; line-height:18px!important; }
+      app-home .filter-wrapper .row.g-2 { --bs-gutter-y:6px; }
+      app-home .filter-wrapper .carbox { gap:8px!important; margin-top:4px!important; padding-bottom:4px!important; }
+      app-home .filter-wrapper .carbox .col { width:26%!important; min-width:76px!important; }
+      app-home .filter-wrapper .cars-item { padding:6px 4px!important; }
+      app-home .filter-wrapper .cars-item img { height:30px!important; margin-bottom:4px!important; }
+      app-home .filter-wrapper .cars-item label:first-child { font-size:10px!important; margin-bottom:4px!important; }
+      app-home .filter-wrapper .cars-item label:last-child { font-size:9px!important; }
+      app-home .filter-wrapper .row.mt-3 { margin-top:8px!important; }
+      app-home .filter-wrapper .site-button.full-width { min-height:46px!important; padding:10px!important; font-size:13px!important; }
+    }
+  </style>
+
   </style>
 
 </head>
