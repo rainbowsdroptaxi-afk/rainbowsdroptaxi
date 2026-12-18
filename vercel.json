@@ -46,30 +46,6 @@
       "destination": "/panruti-to-chennai-taxi/index.html"
     },
     {
-      "source": "/luggage-policy",
-      "destination": "/luggage-policy/index.html"
-    },
-    {
-      "source": "/luggage-policy/",
-      "destination": "/luggage-policy/index.html"
-    },
-    {
-      "source": "/faq",
-      "destination": "/faq/index.html"
-    },
-    {
-      "source": "/faq/",
-      "destination": "/faq/index.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/terms/index.html"
-    },
-    {
-      "source": "/terms/",
-      "destination": "/terms/index.html"
-    },
-    {
       "source": "/(.*)",
       "destination": "/"
     }
@@ -283,6 +259,36 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/luggage-policy/",
+      "destination": "/luggage-policy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/luggage-policy",
+      "destination": "/luggage-policy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/faq/",
+      "destination": "/faq/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html",
+      "permanent": false
+    },
     {
       "source": "/chennai",
       "destination": "/chennai-drop-taxi",
