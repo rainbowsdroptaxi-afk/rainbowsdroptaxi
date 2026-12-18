@@ -250,4 +250,22 @@
 })();
 </script>
 
-<div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div></body></html>
+<div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div>
+<script id="rdt-homepage-cleanup-v1">
+(function () {
+  function applyHomepageCleanup() {
+    var isHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    document.body.classList.toggle("rdt-homepage-clean", isHome);
+  }
+  var style = document.createElement("style");
+  style.textContent = "body.rdt-homepage-clean .counter-area, body.rdt-homepage-clean .pricing-area, body.rdt-homepage-clean .feature-area { display: none !important; }";
+  document.head.appendChild(style);
+  applyHomepageCleanup();
+  window.addEventListener("popstate", applyHomepageCleanup);
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (link) window.setTimeout(applyHomepageCleanup, 80);
+  }, true);
+})();
+</script>
+</body></html>
