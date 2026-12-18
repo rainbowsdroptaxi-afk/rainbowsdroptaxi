@@ -434,7 +434,7 @@ app-home .download-area {
 <script>
 /* Route policy links to their standalone documents instead of Angular's older in-app pages. */
 (function () {
-  var standalonePaths = { "/faq": true, "/terms": true, "/luggage-policy": true, "/cancellation-policy": true, "/major-routes": true, "/toll-information": true };
+  var standalonePaths = { "/faq": true, "/terms": true, "/luggage-policy": true, "/cancellation-policy": true, "/major-routes": true, "/toll-information": true, "/refund-policy": true };
   document.addEventListener("click", function (event) {
     var target = event.target;
     var link = target && target.closest ? target.closest("a[href]") : null;
