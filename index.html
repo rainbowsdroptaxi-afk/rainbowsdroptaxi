@@ -249,5 +249,22 @@
   });
 })();
 </script>
+<script>
+/* Force full document navigation for standalone policy pages.
+   Prevent Angular's in-app router from showing stale compiled route components. */
+(function () {
+  var standalonePaths = {"/faq":true,"/terms":true,"/luggage-policy":true};
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin || !standalonePaths[url.pathname.replace(/\\/$/, "")]) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(url.href);
+  }, true);
+})();
+</script>
 
 <div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div></body></html>
