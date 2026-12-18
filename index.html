@@ -330,6 +330,15 @@ app-home .city-service-card { min-width:0; }
   app-home .hero-img .filter-tab-list .tab-item { font-size:11px!important; }
 }
 </style>
+<style id="rdt-hide-about-stock-visuals">
+/* Hide the About section's stock-photo collage and unsupported experience badge,
+   including when Angular rehydrates the original component. */
+app-root .about-area .about-left,
+app-root .about-area .about-experience{display:none!important}
+app-root .about-area .row > [class*="col-"]:has(.about-right){
+  flex:0 0 100%!important;width:100%!important;max-width:100%!important
+}
+</style>
 </head>
 
 <body>
