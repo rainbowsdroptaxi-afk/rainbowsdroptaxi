@@ -431,4 +431,41 @@ app-home .city-service-card { min-width:0; }
 })();
 </script>
 
-<div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div></body></html>
+<div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div><style id="rdt-floating-contact-position-fix">
+/* Keep the floating phone on the left and WhatsApp on the right after Angular hydration. */
+html body app-root .whatsapp{left:auto!important;right:10px!important}
+html body app-root .phone{right:auto!important;left:10px!important}
+</style>
+<script>
+/* Angular hydration can restore the original component markup; enforce the intended action/icon mapping after every render. */
+(function(){
+  function fixFloatingActions(){
+    var root=document.querySelector('app-root')||document;
+    var wa=root.querySelector('.whatsapp a');
+    var phone=root.querySelector('.phone a');
+    if(wa){
+      wa.href='tel:+916383802295';
+      wa.removeAttribute('target'); wa.removeAttribute('rel');
+      wa.setAttribute('aria-label','Call Rainbows Drop Taxi');
+      var img=wa.querySelector('img');
+      if(img){img.src='assets/callicon.png';img.alt='Call Now';}
+    }
+    if(phone){
+      phone.href='https://wa.me/916383802295?text=Hello%2C%20I%20need%20a%20taxi';
+      phone.target='_blank'; phone.rel='noopener';
+      phone.setAttribute('aria-label','WhatsApp Rainbows Drop Taxi');
+      var img2=phone.querySelector('img');
+      if(img2){img2.src='assets/whatsapp.png';img2.alt='WhatsApp';}
+    }
+  }
+  function start(){
+    fixFloatingActions();
+    if(window.MutationObserver){
+      var observer=new MutationObserver(fixFloatingActions);
+      observer.observe(document.querySelector('app-root')||document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','href']});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+</body></html>
