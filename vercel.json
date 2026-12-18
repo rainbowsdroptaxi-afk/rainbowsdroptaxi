@@ -46,16 +46,28 @@
       "destination": "/panruti-to-chennai-taxi/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/"
-    },
-    {
       "source": "/luggage-policy",
       "destination": "/luggage-policy/index.html"
     },
     {
       "source": "/luggage-policy/",
       "destination": "/luggage-policy/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/faq/",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms/index.html"
     },
     {
       "source": "/(.*)",
