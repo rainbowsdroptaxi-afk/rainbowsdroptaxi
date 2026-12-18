@@ -131,6 +131,7 @@
 }
 
 </script>
+  <style id="rdt-hide-home-popular-trips">.popular-trips-area{display:none!important;}</style>
 </head>
 
 <body>
@@ -151,81 +152,5 @@
   <script src="assets/js/main.js"></script>
 
 <script src="runtime.504cec1f75f0dc44.js" type="module"></script><script src="polyfills.825992a7558b4c96.js" type="module"></script><script src="main.rdt-homepage-v2.js" type="module"></script>
-<script>
-(function () {
-  var id = "rdt-home-popular-routes";
-  var routes = [
-    ["Gudiyatham to Chennai", "/gudiyatham-to-chennai-taxi", "One-way taxi service from Gudiyatham to Chennai."],
-    ["Neyveli to Chennai", "/neyveli-to-chennai-taxi", "Book a comfortable drop taxi from Neyveli to Chennai."],
-    ["Panruti to Chennai", "/panruti-to-chennai-taxi", "Travel from Panruti to Chennai with one-way fare options."]
-  ];
-  function mount() {
-    if (location.pathname !== "/" && location.pathname !== "") return;
-    var app = document.querySelector("app-root");
-    var target = app && app.querySelector("app-home .category-area");
-    if (!app || !target || document.getElementById(id)) return;
-    var section = document.createElement("section");
-    section.id = id;
-    section.setAttribute("aria-labelledby", "rdt-home-popular-routes-title");
-    section.style.cssText = "display:block;position:relative;z-index:1;padding:48px 0;background:#f7f9fc;width:100%;";
-    var wrap = document.createElement("div");
-    wrap.style.cssText = "width:min(1140px,calc(100% - 32px));margin:0 auto;";
-    var heading = document.createElement("h2");
-    heading.id = "rdt-home-popular-routes-title";
-    heading.textContent = "Popular One-Way Taxi Routes";
-    heading.style.cssText = "font-size:clamp(24px,3vw,34px);font-weight:800;color:#182433;margin:0 0 10px;";
-    var intro = document.createElement("p");
-    intro.textContent = "Explore popular routes to Chennai and find a convenient one-way drop taxi with Rainbows Drop Taxi.";
-    intro.style.cssText = "color:#5d6876;margin:0 0 22px;";
-    var grid = document.createElement("div");
-    grid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;";
-    routes.forEach(function (route) {
-      var card = document.createElement("article");
-      card.style.cssText = "background:#fff;border:1px solid #e7ebf0;border-radius:12px;padding:20px;min-width:0;";
-      var h3 = document.createElement("h3");
-      h3.textContent = route[0];
-      h3.style.cssText = "font-size:19px;font-weight:750;color:#1d2a39;margin:0 0 8px;";
-      var p = document.createElement("p");
-      p.textContent = route[2];
-      p.style.cssText = "color:#647181;line-height:1.5;margin:0 0 14px;";
-      var a = document.createElement("a");
-      a.href = route[1];
-      a.textContent = "View route details →";
-      a.style.cssText = "color:#d96517;font-weight:700;text-decoration:none;";
-      card.appendChild(h3); card.appendChild(p); card.appendChild(a); grid.appendChild(card);
-    });
-    var all = document.createElement("p");
-    all.style.margin = "22px 0 0";
-    var allLink = document.createElement("a");
-    allLink.href = "/popular-routes-tamil-nadu";
-    allLink.textContent = "View all popular routes";
-    allLink.style.cssText = "display:inline-block;padding:11px 18px;border-radius:8px;background:#e87522;color:#fff;font-weight:700;text-decoration:none;";
-    all.appendChild(allLink);
-    wrap.appendChild(heading); wrap.appendChild(intro); wrap.appendChild(grid); wrap.appendChild(all);
-    section.appendChild(wrap);
-    target.parentNode.insertBefore(section, target);
-  }
-  function start() {
-    mount();
-    var app = document.querySelector("app-root");
-    if (app && !window.__rdtPopularRoutesObserver) {
-      window.__rdtPopularRoutesObserver = new MutationObserver(mount);
-      window.__rdtPopularRoutesObserver.observe(app, {childList:true, subtree:true});
-    }
-    var attempts = 0;
-    var timer = window.setInterval(function () {
-      mount();
-      attempts++;
-      if (document.getElementById(id) || attempts > 30) window.clearInterval(timer);
-    }, 500);
-  }
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, {once:true});
-  window.addEventListener("resize", function () {
-    var grid = document.querySelector("#" + id + " > div > div");
-    if (grid) grid.style.gridTemplateColumns = window.innerWidth < 768 ? "1fr" : "repeat(3,minmax(0,1fr))";
-  });
-})();
-</script>
 
 <div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div></body></html>
