@@ -216,6 +216,39 @@
   <script src="assets/js/wow.min.js"></script>
   <script src="assets/js/main.js"></script>
 
-<script src="runtime.504cec1f75f0dc44.js" type="module"></script><script src="polyfills.825992a7558b4c96.js" type="module"></script><script src="main.rdt-homepage-v2.js" type="module"></script>
+<script src="runtime.504cec1f75f0dc44.js" type="module"></script><script src="polyfills.825992a7558b4c96.js" type="module"></script><script src="main.rdt-homepage-v2.js" type="module"></script><script>
+(function () {
+  function renderPopularRoutes() {
+    var section = document.querySelector(".popular-trips-area");
+    if (!section || section.getAttribute("data-rdt-routes-ready") === "true") return;
+    section.innerHTML = `
+      <div class="container py-5">
+        <div class="row align-items-center mb-4">
+          <div class="col-12">
+            <span class="site-title-tagline"><i class="fas fa-route" aria-hidden="true"></i> Popular Routes</span>
+            <h2 class="site-title">Popular <span class="text-gradient">One Way Taxi Routes from Chennai</span></h2>
+            <p>Explore popular one-way drop taxi routes from Chennai. Select a route to view journey details and request your fare quote.</p>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/chennai/chennai-to-vellore-drop-taxi" aria-label="Chennai to Vellore drop taxi route" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Chennai to Vellore</h3><p class="mb-2 text-secondary">One-way drop taxi service</p><span class="fw-semibold" style="color:#f28c00">View route details →</span></a></div>
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/chennai/chennai-to-trichy-drop-taxi" aria-label="Chennai to Trichy drop taxi route" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Chennai to Trichy</h3><p class="mb-2 text-secondary">One-way drop taxi service</p><span class="fw-semibold" style="color:#f28c00">View route details →</span></a></div>
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/chennai/chennai-to-madurai-drop-taxi" aria-label="Chennai to Madurai drop taxi route" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Chennai to Madurai</h3><p class="mb-2 text-secondary">One-way drop taxi service</p><span class="fw-semibold" style="color:#f28c00">View route details →</span></a></div>
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/chennai/chennai-to-coimbatore-drop-taxi" aria-label="Chennai to Coimbatore drop taxi route" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Chennai to Coimbatore</h3><p class="mb-2 text-secondary">One-way drop taxi service</p><span class="fw-semibold" style="color:#f28c00">View route details →</span></a></div>
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/chennai/chennai-to-pondicherry-drop-taxi" aria-label="Chennai to Pondicherry drop taxi route" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Chennai to Pondicherry</h3><p class="mb-2 text-secondary">One-way drop taxi service</p><span class="fw-semibold" style="color:#f28c00">View route details →</span></a></div>
+          <div class="col-12 col-sm-6 col-lg-4"><a href="/major-routes" aria-label="View all major taxi routes" class="d-block h-100 text-decoration-none border rounded-3 p-3 bg-white"><h3 class="h5 mb-2 text-dark">Explore More Routes</h3><p class="mb-2 text-secondary">Browse more destinations and route options</p><span class="fw-semibold" style="color:#f28c00">View all routes →</span></a></div>
+        </div>
+      </div>`;
+    section.setAttribute("data-rdt-routes-ready", "true");
+  }
+  window.addEventListener("load", function () {
+    renderPopularRoutes();
+    var target = document.querySelector("app-root") || document.body;
+    if (window.MutationObserver && target) {
+      new MutationObserver(renderPopularRoutes).observe(target, { childList: true, subtree: true });
+    }
+  });
+})();
+</script>
 
 <div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-0"></div></body></html>
