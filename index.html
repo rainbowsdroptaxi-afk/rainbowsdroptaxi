@@ -309,6 +309,27 @@ app-home .city-service-card { min-width:0; }
   app-home .taxi-services-area.pt-120.pb-80 { padding-top:80px!important; padding-bottom:60px!important; }
 }
 </style>
+<style id="rdt-home-booking-route-layout">
+/* Match the compact route-page booking card on the homepage. */
+@media (max-width: 991.98px) {
+  app-home .hero-img { margin-top:0!important; }
+  app-home .hero-img app-booking { display:block!important; width:100%!important; max-width:480px!important; margin:0 auto!important; }
+  app-home .hero-img .filter-wrapper { width:100%!important; max-width:100%!important; margin:0 auto 14px!important; padding:10px!important; border-radius:14px!important; box-shadow:0 10px 30px rgba(0,0,0,.12)!important; }
+  app-home .hero-img .filter-wrapper .tab-content { box-shadow:none!important; border:0!important; border-radius:0 0 12px 12px!important; }
+  app-home .hero-img .filter-wrapper .compact-form { padding:5px!important; }
+  app-home .hero-img .filter-wrapper .compact-input { min-height:42px!important; }
+  app-home .hero-img .filter-tab-list { margin-bottom:10px!important; gap:6px!important; }
+  app-home .hero-img .filter-tab-list .tab-item { padding:7px 3px!important; font-size:12px!important; }
+  app-home .hero-img .filter-wrapper .site-button.full-width { min-height:48px!important; }
+  app-home .hero-img + .hero-btn { margin-top:10px!important; }
+}
+@media (max-width: 575.98px) {
+  app-home .hero-img app-booking { max-width:100%!important; }
+  app-home .hero-img .filter-wrapper { padding:8px!important; }
+  app-home .hero-img .filter-wrapper .compact-form { padding:3px!important; }
+  app-home .hero-img .filter-tab-list .tab-item { font-size:11px!important; }
+}
+</style>
 </head>
 
 <body>
