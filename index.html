@@ -162,8 +162,8 @@
   function mount() {
     if (location.pathname !== "/" && location.pathname !== "") return;
     var app = document.querySelector("app-root");
-    var footer = app && app.querySelector("app-footer");
-    if (!app || !footer || document.getElementById(id)) return;
+    var target = app && app.querySelector("app-home .category-area");
+    if (!app || !target || document.getElementById(id)) return;
     var section = document.createElement("section");
     section.id = id;
     section.setAttribute("aria-labelledby", "rdt-home-popular-routes-title");
@@ -203,7 +203,7 @@
     all.appendChild(allLink);
     wrap.appendChild(heading); wrap.appendChild(intro); wrap.appendChild(grid); wrap.appendChild(all);
     section.appendChild(wrap);
-    footer.parentNode.insertBefore(section, footer);
+    target.parentNode.insertBefore(section, target);
   }
   function start() {
     mount();
