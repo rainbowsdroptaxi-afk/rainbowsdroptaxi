@@ -505,6 +505,36 @@
   ],
   "redirects": [
     {
+      "source": "/cancellation-policy",
+      "destination": "/cancellation-policy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/cancellation-policy/",
+      "destination": "/cancellation-policy/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/major-routes",
+      "destination": "/major-routes/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/major-routes/",
+      "destination": "/major-routes/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/toll-information",
+      "destination": "/toll-information/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/toll-information/",
+      "destination": "/toll-information/index.html",
+      "permanent": false
+    },
+    {
       "source": "/luggage-policy/",
       "destination": "/luggage-policy/index.html",
       "permanent": false
