@@ -194,6 +194,28 @@
       app-home .category-item { min-height:132px; }
       app-home .site-heading { margin-bottom:20px!important; }
     }
+    /* Mobile-first homepage: bring booking close to the brand header and remove unused hero whitespace. */
+    @media (max-width: 767px) {
+      app-header .header { margin-bottom:0!important; }
+      app-home .hero-section.hs-1 { margin-top:0!important; padding-top:0!important; }
+      app-home .hero-section.hs-1 .hero-single { padding-top:8px!important; padding-bottom:12px!important; }
+      app-home .hero-section.hs-1 .hero-single > .container { padding-left:14px!important; padding-right:14px!important; }
+      app-home .hero-section.hs-1 .hero-single > .container > .row { margin-left:0!important; margin-right:0!important; }
+      app-home .hero-section.hs-1 .hero-single > .container > .row > [class*="col-"] { padding-left:0!important; padding-right:0!important; }
+      app-home .hero-section.hs-1 .hero-img { margin:0!important; border-radius:18px!important; }
+      app-home .hero-section.hs-1 .hero-content > .hero-sub-title,
+      app-home .hero-section.hs-1 .hero-content > .hero-title,
+      app-home .hero-section.hs-1 .hero-content > p,
+      app-home .hero-section.hs-1 .hero-info-wrap { display:none!important; }
+      app-home .filter-wrapper { margin-top:0!important; margin-bottom:12px!important; }
+      app-home .filter-wrapper .filter-tab-list { margin-bottom:0!important; }
+      app-home .filter-wrapper .tab-content { padding:0!important; }
+      app-home .filter-wrapper .compact-form { padding:12px!important; }
+      app-home .filter-wrapper .compact-input { min-height:42px!important; }
+      app-home .filter-wrapper .site-button.full-width { min-height:48px!important; }
+      app-home .hero-btn.rdt-keep-hero-actions-after-booking { margin:10px 0 14px!important; gap:10px!important; }
+      app-home .hero-btn.rdt-keep-hero-actions-after-booking a { min-height:48px!important; padding:10px 16px!important; }
+    }
   </style>
 
 </head>
