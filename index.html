@@ -132,6 +132,30 @@
 
 </script>
   <style id="rdt-hide-home-popular-trips">.popular-trips-area{display:none!important;}</style>
+  <style id="rdt-homepage-clean-layout">
+    /* Cleaner spacing while preserving all homepage content and booking functionality */
+    app-home .about-area.py-120,
+    app-home .choose-area.py-120,
+    app-home .pricing-area.py-120,
+    app-home .blog-area.py-120 { padding-top:72px!important; padding-bottom:72px!important; }
+    app-home .taxi-services-area.pt-120 { padding-top:72px!important; }
+    app-home .taxi-services-area.pb-80 { padding-bottom:56px!important; }
+    app-home .testimonial-area.pt-80 { padding-top:64px!important; }
+    app-home .testimonial-area.pb-70 { padding-bottom:56px!important; }
+    app-home .download-area.mb-120 { margin-bottom:64px!important; }
+    @media (max-width:767px) {
+      app-home .about-area.py-120,
+      app-home .choose-area.py-120,
+      app-home .pricing-area.py-120,
+      app-home .blog-area.py-120 { padding-top:52px!important; padding-bottom:52px!important; }
+      app-home .taxi-services-area.pt-120 { padding-top:52px!important; }
+      app-home .taxi-services-area.pb-80,
+      app-home .testimonial-area.pb-70 { padding-bottom:40px!important; }
+      app-home .testimonial-area.pt-80 { padding-top:48px!important; }
+      app-home .download-area.mb-120 { margin-bottom:44px!important; }
+    }
+  </style>
+
 </head>
 
 <body>
