@@ -339,6 +339,15 @@ app-root .about-area .row > [class*="col-"]:has(.about-right){
   flex:0 0 100%!important;width:100%!important;max-width:100%!important
 }
 </style>
+<style id="rdt-homepage-hide-requested-sections">
+/* Homepage-only removals requested by the business owner. Keep all other pages intact. */
+app-home .choose-area,
+app-home .pricing-area,
+app-home .testimonial-area,
+app-home .blog-area {
+  display: none !important;
+}
+</style>
 </head>
 
 <body>
