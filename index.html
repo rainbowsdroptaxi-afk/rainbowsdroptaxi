@@ -250,6 +250,33 @@
 })();
 </script>
 <script>
+/* Keep the homepage contact actions below the Angular booking form after every render/refresh. */
+(function () {
+  function relocateHeroActions() {
+    var booking = document.querySelector("app-home app-booking");
+    var actions = document.querySelector("app-home .hero-content .hero-btn");
+    if (!booking || !actions || !booking.parentNode) return;
+    if (actions.previousElementSibling === booking && actions.classList.contains("rdt-keep-hero-actions-after-booking")) return;
+    actions.classList.add("rdt-keep-hero-actions-after-booking");
+    actions.style.setProperty("display", "flex", "important");
+    actions.style.setProperty("justify-content", "center", "important");
+    actions.style.setProperty("flex-wrap", "wrap", "important");
+    actions.style.setProperty("gap", "12px", "important");
+    actions.style.setProperty("margin", "18px 12px 32px", "important");
+    booking.parentNode.insertBefore(actions, booking.nextSibling);
+  }
+  function start() {
+    relocateHeroActions();
+    if (window.MutationObserver && document.documentElement) {
+      var observer = new MutationObserver(relocateHeroActions);
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();
+</script>
+<script>
 /* Route policy links to their standalone documents instead of Angular's older in-app pages. */
 (function () {
   var standalonePaths = { "/faq": true, "/terms": true, "/luggage-policy": true };
