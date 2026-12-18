@@ -245,6 +245,70 @@
 
   </style>
 
+<style id="rdt-homepage-section-alignment">
+/* Consistent section rhythm, container gutters and card alignment across the homepage. */
+app-home main { overflow-x: clip; }
+app-home main > section,
+app-home main > div { box-sizing:border-box; }
+app-home .container { box-sizing:border-box; }
+app-home .site-heading { max-width:100%; }
+app-home .category-item,
+app-home .trip-card,
+app-home .choose-item,
+app-home .feature-content,
+app-home .city-service-card { min-width:0; }
+@media (max-width: 767px) {
+  app-home main { overflow-x:clip; }
+  app-home .container { width:100%!important; max-width:100%!important; padding-left:16px!important; padding-right:16px!important; }
+  app-home .container > .row { margin-left:-7px!important; margin-right:-7px!important; }
+  app-home .container > .row > [class*="col-"] { padding-left:7px!important; padding-right:7px!important; min-width:0; }
+  app-home .about-area.py-120,
+  app-home .choose-area.py-120 { padding-top:42px!important; padding-bottom:42px!important; }
+  app-home .category-area.pb-120 { padding-top:28px!important; padding-bottom:42px!important; }
+  app-home .popular-trips-area.py-80 { padding-top:38px!important; padding-bottom:42px!important; }
+  app-home .feature-area.pb-120 { padding-top:28px!important; padding-bottom:42px!important; }
+  app-home .taxi-services-area.pt-120.pb-80 { padding-top:42px!important; padding-bottom:42px!important; }
+  app-home .site-heading { margin-bottom:18px!important; text-align:left!important; align-items:flex-start!important; }
+  app-home .site-heading .site-title { font-size:clamp(25px,6.6vw,32px)!important; line-height:1.18!important; margin-bottom:10px!important; overflow-wrap:anywhere; }
+  app-home .site-heading > p,
+  app-home .site-heading p { font-size:15px!important; line-height:1.5!important; margin-bottom:0!important; }
+  app-home .popular-trips-area .site-heading { display:flex!important; flex-direction:column!important; align-items:flex-start!important; gap:12px!important; }
+  app-home .popular-trips-area .site-heading > a { align-self:flex-start!important; margin:0!important; }
+  app-home .popular-trips-area .row.g-4,
+  app-home .category-area .row.g-4,
+  app-home .feature-wrap .row.g-4 { --bs-gutter-x:14px; --bs-gutter-y:14px; }
+  app-home .trip-card,
+  app-home .category-item,
+  app-home .choose-item,
+  app-home .feature-content { height:100%; }
+  app-home .trip-content { min-width:0; overflow-wrap:anywhere; }
+  app-home .trip-content h4 { line-height:1.25!important; }
+  app-home .city-service-card { padding:9px!important; gap:8px!important; margin:0!important; }
+  app-home .city-service-card .city-image { width:42px!important; height:42px!important; min-width:42px!important; margin-right:0!important; }
+  app-home .city-service-card h6 { font-size:12px!important; line-height:1.25!important; overflow-wrap:anywhere; }
+  app-home .service-tabs-wrapper .nav-pills { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px!important; }
+  app-home .service-tabs-wrapper .nav-pills .nav-item { min-width:0; }
+  app-home .service-tabs-wrapper .nav-pills .nav-link { width:100%; min-height:48px; justify-content:center; padding:9px 5px!important; font-size:12px!important; white-space:normal; }
+  app-home .service-tabs-wrapper .tab-content { margin-top:18px!important; }
+  app-home .choose-area .choose-content,
+  app-home .choose-area .row > [class*="col-"] { min-width:0; }
+  app-home .choose-area .choose-img img { width:100%; height:auto; display:block; }
+  app-home .feature-content { padding:16px!important; gap:12px!important; border-radius:22px!important; }
+  app-home .feature-info h4 { font-size:17px!important; line-height:1.25!important; }
+  app-home .feature-info p { font-size:14px!important; line-height:1.5!important; }
+  app-home .category-area .col-12.text-center.mt-4 { display:flex!important; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px!important; }
+  app-home .category-area .col-12.text-center.mt-4 a { margin:0!important; }
+  app-home .popular-trips-area .trip-card { display:flex; align-items:stretch; }
+}
+@media (min-width: 768px) {
+  app-home .popular-trips-area.py-80 { padding-top:58px!important; padding-bottom:58px!important; }
+  app-home .about-area.py-120,
+  app-home .choose-area.py-120 { padding-top:80px!important; padding-bottom:80px!important; }
+  app-home .category-area.pb-120 { padding-bottom:80px!important; }
+  app-home .feature-area.pb-120 { padding-bottom:80px!important; }
+  app-home .taxi-services-area.pt-120.pb-80 { padding-top:80px!important; padding-bottom:60px!important; }
+}
+</style>
 </head>
 
 <body>
