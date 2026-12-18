@@ -257,5 +257,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/chennai",
+      "destination": "/chennai-drop-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/chennai/",
+      "destination": "/chennai-drop-taxi",
+      "permanent": true
+    }
   ]
 }
