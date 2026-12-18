@@ -10,10 +10,6 @@
       "destination": "/refund-policy/index.html"
     },
     {
-      "source": "/refund-policy/index.html",
-      "destination": "/refund-policy/index.html"
-    },
-    {
       "source": "/gudiyatham-to-chennai-taxi",
       "destination": "/gudiyatham-to-chennai-taxi/index.html"
     },
@@ -56,10 +52,6 @@
     {
       "source": "/panruti-to-chennai-taxi/",
       "destination": "/panruti-to-chennai-taxi/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/"
     }
   ],
   "headers": [
