@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/refund-policy",
+      "destination": "/refund-policy/index.html"
+    },
+    {
+      "source": "/refund-policy/",
+      "destination": "/refund-policy/index.html"
+    },
+    {
+      "source": "/refund-policy/index.html",
+      "destination": "/refund-policy/index.html"
+    },
+    {
       "source": "/gudiyatham-to-chennai-taxi",
       "destination": "/gudiyatham-to-chennai-taxi/index.html"
     },
@@ -555,16 +567,6 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/refund-policy/",
-      "destination": "/refund-policy/index.html",
-      "permanent": false
-    },
-    {
-      "source": "/refund-policy",
-      "destination": "/refund-policy/index.html",
-      "permanent": false
-    },
     {
       "source": "/cancellation-policy",
       "destination": "/cancellation-policy/index.html",
