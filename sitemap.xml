@@ -3,13 +3,13 @@
   <!-- Core Static Pages -->
   <url>
     <loc>https://www.rainbowsdroptaxi.com/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/about</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -27,19 +27,19 @@
   </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/services/one-way-taxi</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/services/drop-taxi</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/services/outstation-taxi</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/services/city-to-city</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -93,12 +93,6 @@
   </url>
 
   <!-- Major City Hub Pages -->
-  <url>
-    <loc>https://www.rainbowsdroptaxi.com/chennai</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
   <url>
     <loc>https://www.rainbowsdroptaxi.com/coimbatore</loc>
     <lastmod>2026-09-16</lastmod>
