@@ -560,6 +560,26 @@
   ],
   "redirects": [
     {
+      "source": "/chennai/chennai-to-tiruvannamalai-drop-taxi",
+      "destination": "/chennai/chennai-to-thiruvannamalai-drop-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/chennai/chennai-to-tiruvannamalai-drop-taxi/",
+      "destination": "/chennai/chennai-to-thiruvannamalai-drop-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/chennai/chennai-to-tiruvarur-drop-taxi",
+      "destination": "/chennai/chennai-to-thiruvarur-drop-taxi",
+      "permanent": true
+    },
+    {
+      "source": "/chennai/chennai-to-tiruvarur-drop-taxi/",
+      "destination": "/chennai/chennai-to-thiruvarur-drop-taxi",
+      "permanent": true
+    },
+    {
       "source": "/cancellation-policy",
       "destination": "/cancellation-policy/index.html",
       "permanent": false
