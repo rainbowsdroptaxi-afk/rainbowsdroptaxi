@@ -350,10 +350,10 @@
       var value=node.nodeValue||'';
       if(/undefined/i.test(value)){
         var cleaned=value
-          .replace(/\\bDestination\\s+(?:undefined)+\\b/gi,'')
-          .replace(/\\s*fare\\.(?:undefined)+\\s*$/gi,'')
+          .replace(/\bDestination\s+(?:undefined)+\b/gi,'')
+          .replace(/\s*fare\.(?:undefined)+\s*$/gi,'')
           .replace(/(?:undefined)+/gi,'')
-          .replace(/\\s{2,}/g,' ');
+          .replace(/\s{2,}/g,' ');
         if(cleaned!==value) node.nodeValue=cleaned;
       }
     });
