@@ -343,15 +343,18 @@
 <!-- Rainbows Chennai page runtime text cleanup -->
 <script>
 (function(){
-  var suffix=/(?:\\s*fare\\.)?(?:undefined)+\\s*$/i;
   function cleanTextNodes(root){
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
     var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function(node){
       var value=node.nodeValue||'';
       if(/undefined/i.test(value)){
-        var cleaned=value.replace(/\\s*fare\\.(?:undefined)+\\s*/gi,' ').replace(/(?:undefined)+\\s*/gi,' ').replace(/\\s{2,}/g,' ').trim();
-        if(cleaned!==value.trim()) node.nodeValue=cleaned;
+        var cleaned=value
+          .replace(/\\bDestination\\s+(?:undefined)+\\b/gi,'')
+          .replace(/\\s*fare\\.(?:undefined)+\\s*$/gi,'')
+          .replace(/(?:undefined)+/gi,'')
+          .replace(/\\s{2,}/g,' ');
+        if(cleaned!==value) node.nodeValue=cleaned;
       }
     });
   }
