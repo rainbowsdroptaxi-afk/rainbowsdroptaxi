@@ -339,4 +339,27 @@
 
 
 
+
+<!-- Rainbows Chennai page runtime text cleanup -->
+<script>
+(function(){
+  var suffix=/(?:\\s*fare\\.)?(?:undefined)+\\s*$/i;
+  function cleanTextNodes(root){
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var value=node.nodeValue||'';
+      if(/undefined/i.test(value)){
+        var cleaned=value.replace(/\\s*fare\\.(?:undefined)+\\s*/gi,' ').replace(/(?:undefined)+\\s*/gi,' ').replace(/\\s{2,}/g,' ').trim();
+        if(cleaned!==value.trim()) node.nodeValue=cleaned;
+      }
+    });
+  }
+  function run(){ if(document.body) cleanTextNodes(document.body); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true}); else run();
+  var observer=new MutationObserver(function(){run();});
+  observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  setTimeout(function(){observer.disconnect();},15000);
+})();
+</script>
 </body></html>
