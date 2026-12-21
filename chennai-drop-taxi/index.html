@@ -200,6 +200,17 @@
     @media (max-width:576px) { app-outstation .table.table-bordered td { font-size:14px !important; padding:10px 8px !important; } }
   </style>
 
+
+<style id="chennai-cdk-base-overlay-styles">
+/* Restore the Angular CDK overlay foundation omitted from the standalone Chennai page stylesheet. */
+.cdk-overlay-container,.cdk-global-overlay-wrapper{pointer-events:none;top:0;left:0;height:100%;width:100%}
+.cdk-overlay-container{position:fixed;z-index:1000}
+.cdk-overlay-container:empty{display:none}
+.cdk-global-overlay-wrapper{display:flex;position:absolute;z-index:1000}
+.cdk-overlay-pane{position:absolute;pointer-events:auto;box-sizing:border-box;z-index:1000;display:flex;max-width:100%;max-height:100%}
+.cdk-overlay-backdrop{position:absolute;inset:0;z-index:1000;pointer-events:auto}
+.cdk-overlay-connected-position-bounding-box{position:absolute;z-index:1000;display:flex;flex-direction:column;min-width:1px;min-height:1px}
+</style>
 </head>
 
 <body>
