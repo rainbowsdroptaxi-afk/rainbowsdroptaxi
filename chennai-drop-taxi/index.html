@@ -190,7 +190,16 @@
  .chennai-faq-card .chennai-faq-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.chennai-tariff-card{transition:none}.chennai-tariff-card:hover{transform:none}}
-</style></head>
+</style>
+  <style id="chennai-fare-breakdown-visibility">
+    /* Chennai page only: keep the existing Angular fare breakdown readable on mobile. */
+    app-outstation .table.table-bordered, app-outstation table.table-bordered { display:table !important; width:100% !important; margin:12px 0 18px !important; border-collapse:collapse !important; color:#212529 !important; background:#fff !important; visibility:visible !important; opacity:1 !important; }
+    app-outstation .table.table-bordered tbody, app-outstation .table.table-bordered tr, app-outstation .table.table-bordered td { visibility:visible !important; opacity:1 !important; color:#212529 !important; background:#fff !important; border:1px solid #dee2e6 !important; }
+    app-outstation .table.table-bordered td { padding:12px 10px !important; vertical-align:middle !important; font-size:16px !important; line-height:1.35 !important; }
+    app-outstation h5 { color:#212529 !important; }
+    @media (max-width:576px) { app-outstation .table.table-bordered td { font-size:14px !important; padding:10px 8px !important; } }
+  </style>
+</head>
 
 <body>
 
