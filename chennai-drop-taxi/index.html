@@ -190,7 +190,29 @@
  .chennai-faq-card .chennai-faq-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.chennai-tariff-card{transition:none}.chennai-tariff-card:hover{transform:none}}
-</style></head>
+</style>
+  <!-- Chennai-only Angular date/time overlay positioning fix. Do not move to shared styles. -->
+  <style>
+    body:has(.city-detail-page) .cdk-overlay-container {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      pointer-events: none !important;
+      z-index: 10000 !important;
+    }
+    body:has(.city-detail-page) .cdk-global-overlay-wrapper {
+      position: absolute !important;
+      inset: 0 !important;
+      pointer-events: none !important;
+    }
+    body:has(.city-detail-page) .cdk-overlay-pane,
+    body:has(.city-detail-page) .cdk-overlay-backdrop {
+      pointer-events: auto !important;
+    }
+  </style>
+
+</head>
 
 <body>
 
