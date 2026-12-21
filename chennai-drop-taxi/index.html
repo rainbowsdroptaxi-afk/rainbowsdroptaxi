@@ -201,14 +201,18 @@
   </style>
 
 <style id="chennai-datepicker-overlay-fix">
-/* Restore Angular CDK overlay positioning on the Chennai booking page. */
+/* Angular CDK overlay base styles for Chennai booking datepicker and time select. */
 .cdk-overlay-container,.cdk-global-overlay-wrapper{pointer-events:none;top:0;left:0;height:100%;width:100%}
-.cdk-overlay-container{position:fixed;z-index:2000}
-.cdk-global-overlay-wrapper{display:flex;position:absolute;z-index:2000}
-.cdk-overlay-pane{position:absolute;pointer-events:auto;box-sizing:border-box;z-index:2000;display:flex;max-width:100%;max-height:100%}
-.cdk-overlay-backdrop{position:absolute;inset:0;pointer-events:auto;z-index:2000}
-.cdk-overlay-connected-position-bounding-box{position:absolute;z-index:2000;display:flex;flex-direction:column;min-width:1px;min-height:1px}
-.mat-datepicker-content{max-width:calc(100vw - 16px)}
+.cdk-overlay-container{position:fixed;z-index:1000}
+.cdk-overlay-container:empty{display:none}
+.cdk-global-overlay-wrapper{display:flex;position:absolute;z-index:1000}
+.cdk-overlay-pane{position:absolute;pointer-events:auto;box-sizing:border-box;z-index:1000;display:flex;max-width:100%;max-height:100%}
+.cdk-overlay-backdrop{position:absolute;inset:0;z-index:1000;pointer-events:auto}
+.cdk-overlay-connected-position-bounding-box{position:absolute;z-index:1000;display:flex;flex-direction:column;min-width:1px;min-height:1px}
+.cdk-overlay-connected-position-bounding-box>.cdk-overlay-pane{position:static}
+.mat-datepicker-content{display:block;background:#fff;color:rgba(0,0,0,.87);box-shadow:0 5px 18px rgba(0,0,0,.22);border-radius:8px;overflow:hidden}
+.mat-mdc-select-panel{background:#fff;color:rgba(0,0,0,.87);box-shadow:0 5px 18px rgba(0,0,0,.22);border-radius:0 0 8px 8px;max-height:min(275px,45vh);overflow:auto}
+.cdk-overlay-pane .mat-mdc-select-panel{min-width:100%}
 @media(max-width:576px){.cdk-overlay-pane{max-width:calc(100vw - 16px)}.mat-datepicker-content{max-width:calc(100vw - 16px)}}
 </style>
 </head>
