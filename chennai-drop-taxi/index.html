@@ -215,7 +215,7 @@
 <style id="chennai-datepicker-panel-surface-fix">
 /* Give the existing Angular datepicker and time-select overlays their own visible surfaces.
    Do not override CDK positioning: it must calculate the anchor position from each field. */
-.cdk-overlay-pane .mat-datepicker-content{display:block!important;background:#fff!important;color:#212529!important;box-shadow:0 6px 24px rgba(0,0,0,.20)!important;border-radius:12px!important;overflow:hidden!important;max-width:calc(100vw - 24px)!important}
+.cdk-overlay-pane .mat-datepicker-content{display:block!important;background:#fff!important;color:#212529!important;box-shadow:0 6px 24px rgba(0,0,0,.20)!important;border-radius:12px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:calc(100vh - 32px)!important;max-width:calc(100vw - 24px)!important}
 .cdk-overlay-pane .mat-calendar{width:296px!important;max-width:calc(100vw - 24px)!important;background:#fff!important}
 .cdk-overlay-pane .mat-calendar-content{background:#fff!important;padding:0 8px 8px!important}
 .cdk-overlay-pane .mat-calendar-table{width:100%!important}
