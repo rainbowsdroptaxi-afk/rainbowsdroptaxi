@@ -212,6 +212,27 @@
 .cdk-overlay-connected-position-bounding-box{position:absolute;z-index:1000;display:flex;flex-direction:column;min-width:1px;min-height:1px}
 </style>
 
+<style id="chennai-cdk-overlay-viewport-guard">
+/* Keep Angular CDK popups in the viewport layer; preserve CDK-calculated pane coordinates. */
+html body .cdk-overlay-container{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+  pointer-events:none!important;z-index:2147483000!important;
+}
+@supports (height:100dvh){
+  html body .cdk-overlay-container{height:100dvh!important}
+}
+html body .cdk-global-overlay-wrapper{
+  position:absolute!important;inset:0!important;display:flex!important;
+  width:100%!important;height:100%!important;pointer-events:none!important;
+}
+html body .cdk-overlay-pane{
+  position:absolute!important;pointer-events:auto!important;box-sizing:border-box!important;
+}
+html body .cdk-overlay-connected-position-bounding-box{
+  position:absolute!important;pointer-events:none!important;
+}
+</style>
+
 <style id="chennai-datepicker-panel-surface-fix">
 /* Give the existing Angular datepicker and time-select overlays their own visible surfaces.
    Do not override CDK positioning: it must calculate the anchor position from each field. */
