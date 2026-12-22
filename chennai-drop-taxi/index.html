@@ -190,7 +190,29 @@
  .chennai-faq-card .chennai-faq-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.chennai-tariff-card{transition:none}.chennai-tariff-card:hover{transform:none}}
-</style></head>
+</style>
+<style id="chennai-cdk-base-overlay-styles">
+/* Chennai page only: restore Angular CDK's normal anchored overlay positioning. */
+.cdk-overlay-container,.cdk-global-overlay-wrapper{pointer-events:none;top:0;left:0;height:100%;width:100%}
+.cdk-overlay-container{position:fixed;z-index:1000}
+.cdk-overlay-container:empty{display:none}
+.cdk-global-overlay-wrapper{display:flex;position:absolute;z-index:1000}
+.cdk-overlay-pane{position:absolute;pointer-events:auto;box-sizing:border-box;z-index:1000;display:flex;max-width:100%;max-height:100%}
+.cdk-overlay-backdrop{position:absolute;inset:0;z-index:1000;pointer-events:auto}
+.cdk-overlay-connected-position-bounding-box{position:absolute;z-index:1000;display:flex;flex-direction:column;min-width:1px;min-height:1px}
+</style>
+<style id="chennai-datepicker-panel-surface-fix">
+/* Keep calendar and time menus visible, sized to the booking form controls. */
+.cdk-overlay-pane .mat-datepicker-content{display:block!important;background:#fff!important;color:#212529!important;box-shadow:0 6px 24px rgba(0,0,0,.20)!important;border-radius:12px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:calc(100vh - 32px)!important;max-width:calc(100vw - 24px)!important}
+.cdk-overlay-pane .mat-calendar{width:296px!important;max-width:calc(100vw - 24px)!important;background:#fff!important}
+.cdk-overlay-pane .mat-calendar-content{background:#fff!important;padding:0 8px 8px!important}
+.cdk-overlay-pane .mat-calendar-table{width:100%!important}
+.cdk-overlay-pane .mat-mdc-select-panel,.cdk-overlay-pane .mdc-menu-surface.mat-mdc-select-panel{background:#fff!important;color:#212529!important;box-shadow:0 6px 24px rgba(0,0,0,.20)!important;border-radius:0 0 10px 10px!important;max-height:min(280px,42vh)!important;overflow-y:auto!important}
+.cdk-overlay-pane .mat-mdc-option{background:#fff!important;min-height:48px!important}
+.cdk-overlay-pane .mat-mdc-option:hover{background:#f3f4f6!important}
+</style>
+
+</head>
 
 <body>
 
