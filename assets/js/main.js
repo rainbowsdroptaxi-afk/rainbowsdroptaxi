@@ -17,7 +17,7 @@
     var url;
     try { url = new URL(link.getAttribute("href"), window.location.href); } catch (_) { return; }
     if (url.origin !== window.location.origin) return;
-    var path = url.pathname.replace(/\\/+$/, "") || "/";
+    var path = url.pathname.replace(new RegExp("/+$"), "") || "/";
     if (!standalonePaths[path]) return;
     event.preventDefault();
     event.stopPropagation();
