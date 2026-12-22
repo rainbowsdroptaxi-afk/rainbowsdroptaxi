@@ -4,8 +4,6 @@
   <script id="rdt-home-refresh-scroll-fix">
     (function () {
       if (window.location.pathname !== "/") return;
-      var navigation = performance.getEntriesByType("navigation")[0];
-      if (!navigation || navigation.type !== "reload") return;
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       function resetHomepageScroll() {
         window.scrollTo(0, 0);
@@ -14,13 +12,13 @@
         if (document.body) document.body.scrollTop = 0;
       }
       resetHomepageScroll();
-      window.addEventListener("DOMContentLoaded", resetHomepageScroll, { once: true });
+      document.addEventListener("DOMContentLoaded", resetHomepageScroll, { once: true });
       window.addEventListener("load", resetHomepageScroll, { once: true });
-      window.addEventListener("pageshow", function () {
-        resetHomepageScroll();
-        window.requestAnimationFrame(resetHomepageScroll);
-        window.setTimeout(resetHomepageScroll, 80);
-      }, { once: true });
+      window.addEventListener("pageshow", resetHomepageScroll);
+      window.requestAnimationFrame(resetHomepageScroll);
+      window.setTimeout(resetHomepageScroll, 150);
+      window.setTimeout(resetHomepageScroll, 600);
+      window.setTimeout(resetHomepageScroll, 1500);
     })();
   </script>
   <!-- Performance: establish early connections to external image and analytics hosts -->
