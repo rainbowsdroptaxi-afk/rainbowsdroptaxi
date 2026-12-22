@@ -5,20 +5,40 @@
     (function () {
       if (window.location.pathname !== "/") return;
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
       function resetHomepageScroll() {
+        /* Override the site's smooth-scroll CSS while restoring the homepage top. */
+        document.documentElement.style.scrollBehavior = "auto";
+        if (document.body) document.body.style.scrollBehavior = "auto";
         window.scrollTo(0, 0);
-        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-        if (document.body) document.body.scrollTop = 0;
+        var roots = [
+          document.scrollingElement,
+          document.documentElement,
+          document.body,
+          document.querySelector(".page-wraper"),
+          document.querySelector("app-root"),
+          document.querySelector("#main-wrapper")
+        ];
+        roots.forEach(function (node) {
+          if (node) {
+            node.scrollTop = 0;
+            node.scrollLeft = 0;
+          }
+        });
       }
+
       resetHomepageScroll();
       document.addEventListener("DOMContentLoaded", resetHomepageScroll, { once: true });
-      window.addEventListener("load", resetHomepageScroll, { once: true });
+      window.addEventListener("load", resetHomepageScroll);
       window.addEventListener("pageshow", resetHomepageScroll);
-      window.requestAnimationFrame(resetHomepageScroll);
-      window.setTimeout(resetHomepageScroll, 150);
-      window.setTimeout(resetHomepageScroll, 600);
-      window.setTimeout(resetHomepageScroll, 1500);
+      window.addEventListener("focus", resetHomepageScroll);
+      window.requestAnimationFrame(function () {
+        resetHomepageScroll();
+        window.requestAnimationFrame(resetHomepageScroll);
+      });
+      window.setTimeout(resetHomepageScroll, 100);
+      window.setTimeout(resetHomepageScroll, 500);
+      window.setTimeout(resetHomepageScroll, 1200);
     })();
   </script>
   <!-- Performance: establish early connections to external image and analytics hosts -->
