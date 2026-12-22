@@ -1,6 +1,18 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="utf-8">
   <base href="/">
+  <style id="rdt-first-paint-layout-guard">
+  /* Apply the root layout before the browser's first paint, not after Angular starts. */
+  html, body, .page-wraper, app-root, #main-wrapper, app-header, app-home, app-footer {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html, body { margin: 0; }
+  app-root { overflow-x: clip; }
+</style>
   <script id="rdt-home-refresh-scroll-fix">
     (function () {
       if (window.location.pathname !== "/") return;
