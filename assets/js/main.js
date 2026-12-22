@@ -1,3 +1,30 @@
+/* Keep every Rainbows Drop Taxi header logo on the canonical production homepage. */
+(function () {
+  var homeUrl = "https://www.rainbowsdroptaxi.com/";
+
+  function setCanonicalLogoTargets() {
+    document.querySelectorAll("a.navbar-brand, a.offcanvas-brand").forEach(function (logo) {
+      logo.setAttribute("href", homeUrl);
+    });
+  }
+
+  setCanonicalLogoTargets();
+
+  // Capture before Angular RouterLink so subdomain pages cannot route to their own root.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var logo = target && target.closest
+      ? target.closest("a.navbar-brand, a.offcanvas-brand")
+      : null;
+
+    if (!logo) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(homeUrl);
+  }, true);
+})();
+
 setTimeout(() => {
   /*============================================================
 Template Name   : Edubo
