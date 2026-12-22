@@ -351,6 +351,27 @@ app-home .download-area {
   display: none !important;
 }
 </style>
+
+  <!-- Mobile first-screen booking form: compact spacing without changing fields or booking behavior -->
+  <style id="rdt-mobile-booking-compact">
+    @media (max-width: 600px) {
+      app-booking .filter-wrapper { padding: 10px !important; margin-top: 8px !important; margin-bottom: 12px !important; }
+      app-booking .filter-tab-list { gap: 6px !important; margin-bottom: 9px !important; }
+      app-booking .filter-tab-list .tab-item { padding: 6px 3px !important; }
+      app-outstation .compact-form { padding: 2px !important; }
+      app-outstation .trip-type-toggle { margin-bottom: 8px !important; }
+      app-outstation .compact-group { padding: 4px 7px !important; min-height: 38px !important; }
+      app-outstation .compact-group.location-group { padding-left: 22px !important; }
+      app-outstation .compact-label { font-size: 9px !important; line-height: 1.15 !important; }
+      app-outstation .compact-input { height: 19px !important; line-height: 19px !important; font-size: 12px !important; }
+      app-outstation .compact-input::placeholder { font-size: 11px !important; }
+      app-outstation .carbox { gap: 7px !important; margin-top: 3px !important; padding-bottom: 3px !important; }
+      app-outstation .carbox .col { min-width: 76px !important; }
+      app-outstation .cars-item { padding: 6px 4px !important; }
+      app-outstation .cars-item img { height: 31px !important; }
+      app-outstation .site-button { padding: 10px !important; margin-top: 3px !important; }
+    }
+  </style>
 </head>
 
 <body>
