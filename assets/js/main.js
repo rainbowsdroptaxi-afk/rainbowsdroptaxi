@@ -1,3 +1,31 @@
+/* Rainbows Drop Taxi: route footer policy links to their standalone current pages.
+   Capture phase prevents Angular's legacy in-app router from opening stale policy content. */
+(function () {
+  var standalonePaths = {
+    "/faq": true,
+    "/terms": true,
+    "/luggage-policy": true,
+    "/cancellation-policy": true,
+    "/major-routes": true,
+    "/toll-information": true,
+    "/refund-policy": true
+  };
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest("a[href]") : null;
+    if (!link) return;
+    var url;
+    try { url = new URL(link.getAttribute("href"), window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin) return;
+    var path = url.pathname.replace(new RegExp("/+$"), "") || "/";
+    if (!standalonePaths[path]) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    window.location.assign(url.href);
+  }, true);
+})();
+
 setTimeout(() => {
   /*============================================================
 Template Name   : Edubo
