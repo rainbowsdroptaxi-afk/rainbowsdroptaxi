@@ -5,10 +5,22 @@
     (function () {
       if (window.location.pathname !== "/") return;
       var navigation = performance.getEntriesByType("navigation")[0];
-      if (navigation && navigation.type === "reload" && "scrollRestoration" in history) {
-        history.scrollRestoration = "manual";
-        window.addEventListener("load", function () { window.scrollTo(0, 0); }, { once: true });
+      if (!navigation || navigation.type !== "reload") return;
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      function resetHomepageScroll() {
+        window.scrollTo(0, 0);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
       }
+      resetHomepageScroll();
+      window.addEventListener("DOMContentLoaded", resetHomepageScroll, { once: true });
+      window.addEventListener("load", resetHomepageScroll, { once: true });
+      window.addEventListener("pageshow", function () {
+        resetHomepageScroll();
+        window.requestAnimationFrame(resetHomepageScroll);
+        window.setTimeout(resetHomepageScroll, 80);
+      }, { once: true });
     })();
   </script>
 
