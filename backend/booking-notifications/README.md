@@ -13,7 +13,7 @@ This is an isolated backend scaffold. It does not alter the current website or i
 - The client must generate and reuse a stable random booking ID across retries.
 
 ## Required Firebase project setup
-1. In Firebase Console, explicitly select project `rainbowdroptaxi-in` and verify its project ID before doing anything.
+1. In Firebase Console, explicitly select project `rainbows-dispatch` and verify its project ID before doing anything.
 2. Confirm billing/Blaze eligibility for Cloud Functions and the project's region availability.
 3. Create or confirm the default Firestore database. Review the rules in this folder before applying them; do not overwrite unrelated rules or existing collections.
 4. Enable Firebase Authentication and the Phone provider.
