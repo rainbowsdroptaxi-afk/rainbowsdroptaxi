@@ -124,7 +124,10 @@ exports.sendBookingNotification = onDocumentCreated(
       const job = snap.data();
       if (job.status === "sent") return false;
       const leaseUntil = job.leaseUntil?.toMillis?.() || 0;
-      if (job.status === "sending" && leaseUntil > now) {\n        // Keep the event retryable while another worker holds the lease.\n        throw new Error("Notification worker lease is active; retry shortly.");\n      }
+      if (job.status === "sending" && leaseUntil > now) {
+        // Keep the event retryable while another worker holds the lease.
+        throw new Error("Notification worker lease is active; retry shortly.");
+      }
       tx.update(jobRef, {
         status: "sending",
         attempts: FieldValue.increment(1),
