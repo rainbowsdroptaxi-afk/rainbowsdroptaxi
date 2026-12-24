@@ -1,3 +1,4 @@
+const crypto = require("node:crypto");
 const { initializeApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
@@ -18,31 +19,31 @@ function clean(value, max = 300) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-function normalizeE164(value) {
-  const phone = clean(value, 16);
-  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : "";
+function normalizeIndianPhone(value) {
+  const raw = clean(value, 24).replace(/[\\s()-]/g, "");
+  const digits = raw.startsWith("+") ? raw.slice(1) : raw;
+  const normalized = digits.length === 10 ? `91${digits}` : digits;
+  return /^91[6-9]\\d{9}$/.test(normalized) ? `+${normalized}` : "";
+}
+
+function safeId(value) {
+  return typeof value === "string" &&
+    /^[A-Za-z0-9_-]{16,80}$/.test(value);
+}
+
+function digest(value) {
+  return crypto.createHash("sha256").update(value).digest("hex");
 }
 
 exports.submitBooking = onCall(
-  { enforceAppCheck: true, region: "asia-south1" },
+  { enforceAppCheck: true, region: "asia-south1", maxInstances: 10 },
   async (request) => {
     if (!request.app) {
-      throw new HttpsError("failed-precondition", "App Check required.");
+      throw new HttpsError("failed-precondition", "App verification required. Please refresh and try again.");
     }
 
-    // Firebase callable automatically verifies the signed-in user's ID token.
-    // Phone number is trusted only when it is present in that verified token
-    // and the sign-in provider is Firebase Phone Authentication.
-    const auth = request.auth;
-    const verifiedPhone = normalizeE164(auth?.token?.phone_number);
-    const provider = auth?.token?.firebase?.sign_in_provider;
-    if (!auth?.uid || !verifiedPhone || provider !== "phone") {
-      throw new HttpsError(
-        "unauthenticated",
-        "Please verify your mobile number using SMS OTP before submitting."
-      );
-    }
-
+    // No customer account or SMS OTP is required. App Check plus server-side
+    // validation and transactional rate limits provide baseline abuse control.
     const b = request.data && request.data.booking;
     if (!b || typeof b !== "object" || Array.isArray(b)) {
       throw new HttpsError("invalid-argument", "Booking details are required.");
@@ -53,42 +54,54 @@ exports.submitBooking = onCall(
     const destination = clean(b.destination, 120);
     const travelDate = clean(b.travelDate, 40);
     const customerName = clean(b.customerName, 120);
-    const submittedPhone = normalizeE164(b.customerPhone);
+    const customerPhone = normalizeIndianPhone(b.customerPhone);
+    const customerEmail = clean(b.customerEmail, 254);
+    const passengers = clean(String(b.passengers ?? ""), 20);
+    const vehicle = clean(b.vehicle, 80);
+    const fare = clean(String(b.fare ?? ""), 40);
+    const notes = clean(b.notes, 1000);
 
-    if (!/^[A-Za-z0-9_-]{16,80}$/.test(bookingId) ||
-        !origin || !destination || !travelDate || !customerName) {
-      throw new HttpsError("invalid-argument", "Missing or invalid booking fields.");
+    if (!safeId(bookingId) || !origin || !destination || !travelDate || !customerName || !customerPhone) {
+      throw new HttpsError("invalid-argument", "Please enter your name, valid Indian mobile number, route and travel date.");
     }
-    if (!submittedPhone || submittedPhone !== verifiedPhone) {
-      throw new HttpsError(
-        "permission-denied",
-        "The booking mobile number must match the SMS-verified account."
-      );
+    if (customerEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)) {
+      throw new HttpsError("invalid-argument", "Please enter a valid email address.");
     }
 
     const bookingRef = db.collection("privateBookings").doc(bookingId);
     const jobRef = db.collection("bookingNotificationJobs").doc(bookingId);
+    const day = new Date().toISOString().slice(0, 10);
+    const phoneLimitRef = db.collection("privateRateLimits").doc(`phone_${digest(customerPhone)}_${day}`);
+    const ip = clean(request.rawRequest?.ip, 64);
+    const ipLimitRef = ip
+      ? db.collection("privateRateLimits").doc(`ip_${digest(ip)}_${day}`)
+      : null;
+
     await db.runTransaction(async (tx) => {
       const existing = await tx.get(bookingRef);
-      if (existing.exists) {
-        // A stable booking ID makes client retries safe. Do not create another
-        // notification job for an already accepted enquiry.
-        return;
+      if (existing.exists) return; // Idempotent retry: do not create another job.
+
+      const phoneLimit = await tx.get(phoneLimitRef);
+      const ipLimit = ipLimitRef ? await tx.get(ipLimitRef) : null;
+      if ((phoneLimit.exists && Number(phoneLimit.data().count || 0) >= 5) ||
+          (ipLimit?.exists && Number(ipLimit.data().count || 0) >= 20)) {
+        throw new HttpsError("resource-exhausted", "Too many enquiries today. Please call our booking team.");
       }
+
       tx.create(bookingRef, {
         bookingId,
         origin,
         destination,
         travelDate,
         customerName,
-        customerPhone: verifiedPhone,
-        customerEmail: clean(b.customerEmail, 254),
-        passengers: clean(String(b.passengers ?? ""), 20),
-        vehicle: clean(b.vehicle, 80),
-        fare: clean(String(b.fare ?? ""), 40),
-        notes: clean(b.notes, 1000),
+        customerPhone,
+        customerPhoneVerified: false,
+        customerEmail,
+        passengers,
+        vehicle,
+        fare,
+        notes,
         status: "new_enquiry",
-        authUid: auth.uid,
         createdAt: FieldValue.serverTimestamp()
       });
       tx.create(jobRef, {
@@ -97,9 +110,19 @@ exports.submitBooking = onCall(
         attempts: 0,
         createdAt: FieldValue.serverTimestamp()
       });
+      tx.set(phoneLimitRef, {
+        count: FieldValue.increment(1),
+        updatedAt: FieldValue.serverTimestamp()
+      }, { merge: true });
+      if (ipLimitRef) {
+        tx.set(ipLimitRef, {
+          count: FieldValue.increment(1),
+          updatedAt: FieldValue.serverTimestamp()
+        }, { merge: true });
+      }
     });
 
-    return { ok: true, bookingId, status: "new_enquiry" };
+    return { ok: true, bookingId, status: "new_enquiry", phoneVerified: false };
   }
 );
 
@@ -114,10 +137,6 @@ exports.sendBookingNotification = onDocumentCreated(
     const jobRef = event.data.ref;
     const now = Date.now();
 
-    // A short lease prevents concurrent trigger deliveries from sending the
-    // same email simultaneously. SMTP delivery remains at-least-once: if the
-    // provider accepts a message but the acknowledgement is lost, a retry
-    // can still result in a duplicate.
     const claimed = await db.runTransaction(async (tx) => {
       const snap = await tx.get(jobRef);
       if (!snap.exists) return false;
@@ -125,7 +144,6 @@ exports.sendBookingNotification = onDocumentCreated(
       if (job.status === "sent") return false;
       const leaseUntil = job.leaseUntil?.toMillis?.() || 0;
       if (job.status === "sending" && leaseUntil > now) {
-        // Keep the event retryable while another worker holds the lease.
         throw new Error("Notification worker lease is active; retry shortly.");
       }
       tx.update(jobRef, {
@@ -159,15 +177,16 @@ exports.sendBookingNotification = onDocumentCreated(
         text: [
           `Booking ID: ${b.bookingId}`,
           `Customer: ${b.customerName}`,
-          `Verified phone: ${b.customerPhone}`,
+          `Mobile (not OTP-verified): ${b.customerPhone}`,
           `Email: ${b.customerEmail || "Not provided"}`,
           `Route: ${b.origin} to ${b.destination}`,
           `Date: ${b.travelDate}`,
           `Passengers: ${b.passengers || "Not provided"}`,
           `Vehicle: ${b.vehicle || "Not provided"}`,
           `Fare: ${b.fare || "Not provided"}`,
-          `Notes: ${b.notes || "None"}`
-        ].join("\n")
+          `Notes: ${b.notes || "None"}`,
+          "Status: New enquiry — not a confirmed booking."
+        ].join("\\n")
       });
 
       await jobRef.update({
