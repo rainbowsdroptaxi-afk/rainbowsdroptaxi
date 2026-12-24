@@ -4,47 +4,45 @@ This is an isolated backend scaffold. It does not alter the current website or i
 
 ## Current server-side design
 - Callable Cloud Function `submitBooking` requires Firebase App Check.
-- It also requires a Firebase Authentication ID token whose verified claims contain a phone number and `firebase.sign_in_provider === "phone"`.
-- The submitted booking phone must be E.164 and exactly match the phone number in the verified token. Client-supplied phone text alone is never trusted.
+- Customers do **not** need an account or mandatory SMS OTP to submit an enquiry.
+- The server validates required fields, accepts Indian mobile numbers in 10-digit or +91 format, and validates an optional email address.
+- Transactional daily rate limits are applied per phone number (5 enquiries/day) and per observed IP address (20/day). App Check is also required. These are baseline controls, not a guarantee against all abuse; monitor traffic and tune limits after testing.
+- The submitted phone number is explicitly marked `customerPhoneVerified: false`. It must never be treated as an OTP-verified identity.
 - The function writes a private booking record and notification job in one Firestore transaction.
 - New records are marked `new_enquiry`, not `confirmed`.
 - A Firestore-triggered worker sends the owner email and uses a short lease to reduce concurrent duplicate sends. SMTP delivery is at-least-once; a provider timeout after acceptance can still cause a duplicate on retry.
-- Firestore rules deny direct client access to booking and notification collections.
+- Firestore rules deny direct client access to booking, notification and rate-limit collections.
 - The client must generate and reuse a stable random booking ID across retries.
 
 ## Required Firebase project setup
-1. In Firebase Console, explicitly select project `rainbows-dispatch` and verify its project ID before doing anything.
-2. Confirm billing/Blaze eligibility for Cloud Functions and the project's region availability.
-3. Create or confirm the default Firestore database. Review the rules in this folder before applying them; do not overwrite unrelated rules or existing collections.
-4. Enable Firebase Authentication and the Phone provider.
-5. Configure SMS region policy to allow only the countries the business intends to serve. Apply abuse controls and quotas; monitor SMS spend.
-6. Register the real website domains in Authentication authorized domains.
-7. Configure Firebase App Check for the actual web app and production domain. Use reCAPTCHA Enterprise or the supported web provider, test in debug mode first, then enforce only after validation.
-8. Set Firebase Functions secrets: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `OWNER_EMAIL`. Verify sender-domain authentication (SPF, DKIM and DMARC) with the SMTP provider.
-9. Deploy to a non-production test project or isolated test environment first. Never point the live website at this backend during setup.
+1. In Firebase Console, select project `rainbows-dispatch` and verify the project ID.
+2. Confirm billing/Blaze eligibility for Cloud Functions and the project's region availability. Do not upgrade billing until expected costs and limits have been reviewed.
+3. Confirm the default Firestore database in `asia-south1`. Review the rules in this folder before applying them; do not overwrite unrelated rules or existing collections.
+4. Register the actual website domain in Firebase App Check and configure the supported web provider. Test in debug mode first, then enforce only after validation.
+5. Set Firebase Functions secrets: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `OWNER_EMAIL`. Verify sender-domain authentication (SPF, DKIM and DMARC) with the SMTP provider.
+6. Deploy to an isolated test environment first. Never point the live website at this backend during setup.
 
 ## Website integration still required
-The repository currently contains compiled website assets rather than the original editable application source. This PR therefore does **not** implement the visible SMS OTP flow or connect the production booking form.
+The repository currently contains compiled website assets rather than the original editable application source. This PR does **not** connect the production booking form.
 
 The original frontend source is required to:
-- initialize Firebase Web Auth and App Check for the correct web app;
-- render the phone number, send-code, OTP-entry and verify states;
-- sign in with Firebase Phone Authentication;
+- initialize Firebase App Check for the registered web app;
 - preserve the existing fare calculation and booking fields;
-- submit through the callable function only after phone verification;
-- show clear errors, resend cooldowns and accessible success states.
+- generate a stable booking ID and call `submitBooking`;
+- wait for backend acceptance before showing a success state;
+- display clear validation, rate-limit and retry messages without losing entered form data.
 
-Do not attempt to retrofit minified/compiled production assets. Recover the original Angular/source project first.
+Do not retrofit minified/compiled production assets. Recover the original Angular/source project first. The frontend must not contain SMTP credentials or Firebase Admin credentials.
 
 ## Test and cutover gates
-- Unit/integration test invalid, expired, unverified and wrong-phone authentication.
-- Test valid OTP verification and a successful test enquiry.
-- Confirm the Firestore booking record and one owner notification.
+- Test missing/invalid fields, invalid Indian phone numbers and invalid email addresses.
+- Test App Check rejection and rate limits.
+- Confirm a valid enquiry creates exactly one private booking and notification job.
 - Test repeated submissions with the same booking ID.
-- Test App Check rejection and rate/abuse controls.
 - Confirm email delivery to the business Inbox, not only provider acceptance.
+- Confirm enquiry records are never labelled as confirmed bookings.
 - Review data retention, privacy notice, access controls and applicable data-protection requirements.
 - Keep the current production endpoint unchanged until all tests pass and a separate production cutover is explicitly approved.
 
 ## Security
-Never commit SMTP passwords, service-account keys, reCAPTCHA secrets or other credentials. Do not place admin credentials in browser code. Keep booking records server-only.
+Never commit SMTP passwords, service-account keys, reCAPTCHA secrets or other credentials. Do not place admin credentials in browser code. Keep booking records and rate-limit counters server-only.
