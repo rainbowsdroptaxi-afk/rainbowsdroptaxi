@@ -20,10 +20,10 @@ function clean(value, max = 300) {
 }
 
 function normalizeIndianPhone(value) {
-  const raw = clean(value, 24).replace(/[\\s()-]/g, "");
+  const raw = clean(value, 24).replace(/[\s()-]/g, "");
   const digits = raw.startsWith("+") ? raw.slice(1) : raw;
   const normalized = digits.length === 10 ? `91${digits}` : digits;
-  return /^91[6-9]\\d{9}$/.test(normalized) ? `+${normalized}` : "";
+  return /^91[6-9]\d{9}$/.test(normalized) ? `+${normalized}` : "";
 }
 
 function safeId(value) {
@@ -64,7 +64,7 @@ exports.submitBooking = onCall(
     if (!safeId(bookingId) || !origin || !destination || !travelDate || !customerName || !customerPhone) {
       throw new HttpsError("invalid-argument", "Please enter your name, valid Indian mobile number, route and travel date.");
     }
-    if (customerEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)) {
+    if (customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
       throw new HttpsError("invalid-argument", "Please enter a valid email address.");
     }
 
@@ -186,7 +186,7 @@ exports.sendBookingNotification = onDocumentCreated(
           `Fare: ${b.fare || "Not provided"}`,
           `Notes: ${b.notes || "None"}`,
           "Status: New enquiry — not a confirmed booking."
-        ].join("\\n")
+        ].join("\n")
       });
 
       await jobRef.update({
