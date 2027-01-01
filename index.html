@@ -1,4 +1,22 @@
 <!DOCTYPE html><html lang="en"><head>
+  <script>
+    /* Prevent the browser restoring a stale scroll offset after homepage refresh. */
+    (function () {
+      if (window.location.pathname !== "/" && window.location.pathname !== "/index.html") return;
+      try {
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+      } catch (_) {}
+      var navigation = window.performance && window.performance.getEntriesByType
+        ? window.performance.getEntriesByType("navigation")[0]
+        : null;
+      if (navigation && navigation.type === "reload") {
+        window.scrollTo(0, 0);
+        window.addEventListener("pageshow", function () {
+          window.scrollTo(0, 0);
+        }, { once: true });
+      }
+    })();
+  </script>
   <meta charset="utf-8">
   <base href="/">
   <!-- Keep homepage sections visible if the WOW animation script fails or is delayed. -->
