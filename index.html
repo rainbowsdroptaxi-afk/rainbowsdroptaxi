@@ -356,11 +356,31 @@ app-home .download-area {
 }
 </style>
 
-  <!-- Fix: render solid icons that were incorrectly marked as Font Awesome Regular. -->
-  <style id="homepage-fontawesome-icon-fix">
-    .far, .fa-regular {
-      font-family: "Font Awesome 6 Pro" !important;
-      font-weight: 900 !important;
+  <!-- Fix Font Awesome font URLs: inline CSS resolves ../fonts from the site root. -->
+  <style id="homepage-fontawesome-font-path-fix">
+    @font-face {
+      font-family: "Font Awesome 6 Pro";
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url("/assets/fonts/fa-solid-900.woff2") format("woff2"),
+           url("/assets/fonts/fa-solid-900.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Font Awesome 6 Pro";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/fa-regular-400.woff2") format("woff2"),
+           url("/assets/fonts/fa-regular-400.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Font Awesome 6 Brands";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/fa-brands-400.woff2") format("woff2"),
+           url("/assets/fonts/fa-brands-400.ttf") format("truetype");
     }
   </style>
 </head>
