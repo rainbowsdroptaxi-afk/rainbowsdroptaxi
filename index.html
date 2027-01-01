@@ -549,3 +549,18 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 }
 </style>
 </body></html>
+
+<style id="rdt-homepage-about-gap-final">
+/* Tighten only the transition from the homepage hero to About Us on mobile. */
+@media (max-width: 767px) {
+  app-home main > .hero-section.hs-1 + .about-area,
+  app-home .hero-section.hs-1 + .about-area.py-120 {
+    margin-top: 0 !important;
+    padding-top: 20px !important;
+  }
+  app-home .about-area.py-120 > .container,
+  app-home .about-area.py-120 .about-right {
+    margin-top: 0 !important;
+  }
+}
+</style>
