@@ -10,9 +10,21 @@
         ? window.performance.getEntriesByType("navigation")[0]
         : null;
       if (navigation && navigation.type === "reload") {
-        window.scrollTo(0, 0);
-        window.addEventListener("pageshow", function () {
+        var userMoved = false;
+        var markUserMove = function () { userMoved = true; };
+        ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (type) {
+          window.addEventListener(type, markUserMove, { once: true, passive: true });
+        });
+        var resetAfterLoad = function () {
+          if (userMoved) return;
           window.scrollTo(0, 0);
+        };
+        resetAfterLoad();
+        window.addEventListener("pageshow", resetAfterLoad);
+        window.addEventListener("load", function () {
+          [0, 150, 500, 1200, 2000].forEach(function (delay) {
+            window.setTimeout(resetAfterLoad, delay);
+          });
         }, { once: true });
       }
     })();
