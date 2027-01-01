@@ -540,4 +540,27 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
   app-footer .copyright { padding:14px 0!important; }
 }
 </style>
+
+<style id="rdt-mobile-hero-about-gap-final">
+/* Mobile-only: remove excess space after the homepage booking/hero block. */
+@media (max-width: 767px) {
+  app-home .hero-section.hs-1 {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  app-home .hero-section.hs-1 .hero-single,
+  app-home .hero-section.hs-1 .hero-img {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  app-home .hero-section.hs-1 + .about-area {
+    margin-top: 0 !important;
+    padding-top: 18px !important;
+  }
+  app-home .hero-section.hs-1 + .about-area > .container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+</style>
 </body></html>
