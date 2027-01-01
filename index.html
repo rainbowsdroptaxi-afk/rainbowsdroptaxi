@@ -15,26 +15,7 @@
   html, body { margin: 0; }
   app-root { overflow-x: clip; }
 </style>
-  <script id="rdt-home-refresh-scroll-fix">
-    (function () {
-      if (window.location.pathname !== "/") return;
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      function resetHomepageScroll() {
-        window.scrollTo(0, 0);
-        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-        if (document.body) document.body.scrollTop = 0;
-      }
-      resetHomepageScroll();
-      document.addEventListener("DOMContentLoaded", resetHomepageScroll, { once: true });
-      window.addEventListener("load", resetHomepageScroll, { once: true });
-      window.addEventListener("pageshow", resetHomepageScroll);
-      window.requestAnimationFrame(resetHomepageScroll);
-      window.setTimeout(resetHomepageScroll, 150);
-      window.setTimeout(resetHomepageScroll, 600);
-      window.setTimeout(resetHomepageScroll, 1500);
-    })();
-  </script>
+  <!-- Removed repeated forced scroll resets; allow normal browser scroll restoration. -->
   <!-- Performance: establish early connections to external image and analytics hosts -->
   <link rel="preconnect" href="https://images.ctfassets.net" crossorigin>
   <!-- Performance: preload the confirmed above-the-fold hero background to reduce LCP image discovery delay -->
