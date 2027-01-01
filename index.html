@@ -1,38 +1,27 @@
 <!DOCTYPE html><html lang="en"><head>
   <script>
-    /* Keep fresh homepage visits at the top; preserve browser back/forward restoration. */
+    /* On a homepage reload, prevent stale scroll restoration after Angular paints. */
     (function () {
       if (window.location.pathname !== "/" && window.location.pathname !== "/index.html") return;
-      var navigation = window.performance && window.performance.getEntriesByType
-        ? window.performance.getEntriesByType("navigation")[0]
-        : null;
-      var isBackForward = navigation && navigation.type === "back_forward";
-      if (isBackForward) return;
-
+      var nav = window.performance && window.performance.getEntriesByType
+        ? window.performance.getEntriesByType("navigation")[0] : null;
+      if (nav && nav.type === "back_forward") return;
       try {
         if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
       } catch (_) {}
-
-      var userMoved = false;
-      var markUserMove = function () { userMoved = true; };
-      ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (type) {
-        window.addEventListener(type, markUserMove, { once: true, passive: true });
-      });
-
-      var resetAfterLoad = function () {
-        if (userMoved) return;
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      };
-
-      resetAfterLoad();
-      window.addEventListener("pageshow", resetAfterLoad);
-      window.addEventListener("load", function () {
-        [0, 150, 500, 1200, 2000].forEach(function (delay) {
-          window.setTimeout(resetAfterLoad, delay);
+      function goTopOnReload() {
+        if (!nav || nav.type !== "reload") return;
+        window.requestAnimationFrame(function () {
+          window.scrollTo(0, 0);
         });
-      }, { once: true });
+      }
+      window.addEventListener("pageshow", goTopOnReload, { once: true });
     })();
   </script>
+  <style id="rdt-disable-homepage-scroll-anchoring">
+    /* Prevent late Angular/image layout changes from dragging the viewport down. */
+    html, body, app-root { overflow-anchor: none; }
+  </style>
   <meta charset="utf-8">
   <base href="/">
   <!-- Keep homepage sections visible if the WOW animation script fails or is delayed. -->
