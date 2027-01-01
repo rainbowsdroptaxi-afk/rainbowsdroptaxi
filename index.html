@@ -355,6 +355,14 @@ app-home .download-area {
   display: none !important;
 }
 </style>
+
+  <!-- Fix: render solid icons that were incorrectly marked as Font Awesome Regular. -->
+  <style id="homepage-fontawesome-icon-fix">
+    .far, .fa-regular {
+      font-family: "Font Awesome 6 Pro" !important;
+      font-weight: 900 !important;
+    }
+  </style>
 </head>
 
 <body>
