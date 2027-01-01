@@ -1,25 +1,30 @@
 <!DOCTYPE html><html lang="en"><head>
   <script>
-    /* Fresh homepage visits start at the top; browser back/forward keeps native restoration. */
+    /* Reloads must start at the top after the browser and Angular finish restoring layout. */
     (function () {
       if (window.location.pathname !== "/" && window.location.pathname !== "/index.html") return;
+      if (window.location.hash) return;
       var entry = window.performance && window.performance.getEntriesByType
         ? window.performance.getEntriesByType("navigation")[0] : null;
       if (entry && entry.type === "back_forward") return;
-      var userMoved = false;
-      ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (type) {
-        window.addEventListener(type, function () { userMoved = true; }, { once: true, passive: true });
-      });
-      function resetIfUntouched() {
-        if (!userMoved) window.scrollTo(0, 0);
+      var isReload = !!entry && entry.type === "reload";
+      if (!isReload) return;
+
+      try {
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+      } catch (_) {}
+
+      function forceTop() {
+        window.scrollTo(0, 0);
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
       }
-      resetIfUntouched();
-      window.addEventListener("pageshow", function (event) {
-        if (!event.persisted) resetIfUntouched();
-      });
+
+      forceTop();
+      window.addEventListener("pageshow", forceTop);
       window.addEventListener("load", function () {
-        [0, 150, 500].forEach(function (delay) {
-          window.setTimeout(resetIfUntouched, delay);
+        [0, 100, 300, 750, 1500, 2500, 4000].forEach(function (delay) {
+          window.setTimeout(forceTop, delay);
         });
       }, { once: true });
     })();
