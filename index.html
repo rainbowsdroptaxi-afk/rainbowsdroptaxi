@@ -577,4 +577,18 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 })();
 </script>
 
+
+<style id="rdt-home-about-mobile-spacing">
+/* Remove excess vertical gap between the homepage hero and About section on phones. */
+@media (max-width: 767px) {
+  app-home .hero-section.hs-1 + .about-area.py-120 {
+    margin-top: 0 !important;
+    padding-top: 14px !important;
+  }
+  app-home .about-area.py-120 > .container {
+    padding-top: 0 !important;
+  }
+}
+</style>
+
 </body></html>
