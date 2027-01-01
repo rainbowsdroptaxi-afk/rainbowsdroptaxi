@@ -535,4 +535,46 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
   app-footer .copyright { padding:14px 0!important; }
 }
 </style>
+
+<script id="rdt-home-contact-actions-placement">
+/* Keep Call Now and WhatsApp directly beneath the homepage booking estimate button on mobile. */
+(function () {
+  function placeContactActions() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 991.98px)").matches) return false;
+    var home = document.querySelector("app-home");
+    if (!home) return false;
+    var booking = home.querySelector(".hero-img app-booking");
+    var actions = home.querySelector(".rdt-booking-contact-actions") ||
+      home.querySelector(".hero-content .hero-btn");
+    if (!booking || !actions || !booking.parentNode) return false;
+    if (actions.parentNode !== booking.parentNode || booking.nextElementSibling !== actions) {
+      booking.parentNode.insertBefore(actions, booking.nextSibling);
+    }
+    actions.classList.add("rdt-home-contact-actions-aligned");
+    actions.style.setProperty("display", "flex", "important");
+    actions.style.setProperty("flex-wrap", "wrap", "important");
+    actions.style.setProperty("justify-content", "center", "important");
+    actions.style.setProperty("gap", "12px", "important");
+    actions.style.setProperty("width", "100%", "important");
+    actions.style.setProperty("margin", "12px auto 0", "important");
+    actions.style.setProperty("padding", "0 8px", "important");
+    return true;
+  }
+  function start() {
+    if (placeContactActions()) return;
+    var home = document.querySelector("app-home");
+    if (!home || !window.MutationObserver) return;
+    var observer = new MutationObserver(function () {
+      if (placeContactActions()) observer.disconnect();
+    });
+    observer.observe(home, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
 </body></html>
