@@ -537,37 +537,49 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 </style>
 
 <script id="rdt-home-contact-actions-placement">
-/* Keep Call Now and WhatsApp directly beneath the homepage booking estimate button on mobile. */
+/* Keep the dedicated booking contact buttons after the booking component through Angular hydration/re-render. */
 (function () {
+  var observer = null;
+  var scheduled = false;
   function placeContactActions() {
-    if (!window.matchMedia || !window.matchMedia("(max-width: 991.98px)").matches) return false;
+    if (!window.matchMedia || !window.matchMedia("(max-width: 991.98px)").matches) return;
     var home = document.querySelector("app-home");
-    if (!home) return false;
+    if (!home) return;
     var booking = home.querySelector(".hero-img app-booking");
-    var actions = home.querySelector(".rdt-booking-contact-actions") ||
-      home.querySelector(".hero-content .hero-btn");
-    if (!booking || !actions || !booking.parentNode) return false;
+    var actions = home.querySelector(".rdt-booking-contact-actions");
+    if (!booking || !actions || !booking.parentNode) return;
     if (actions.parentNode !== booking.parentNode || booking.nextElementSibling !== actions) {
       booking.parentNode.insertBefore(actions, booking.nextSibling);
     }
     actions.classList.add("rdt-home-contact-actions-aligned");
     actions.style.setProperty("display", "flex", "important");
+    actions.style.setProperty("position", "static", "important");
+    actions.style.setProperty("visibility", "visible", "important");
+    actions.style.setProperty("opacity", "1", "important");
     actions.style.setProperty("flex-wrap", "wrap", "important");
     actions.style.setProperty("justify-content", "center", "important");
+    actions.style.setProperty("align-items", "center", "important");
     actions.style.setProperty("gap", "12px", "important");
     actions.style.setProperty("width", "100%", "important");
     actions.style.setProperty("margin", "12px auto 0", "important");
-    actions.style.setProperty("padding", "0 8px", "important");
-    return true;
+    actions.style.setProperty("padding", "0 8px 4px", "important");
+  }
+  function schedulePlacement() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(function () {
+      scheduled = false;
+      placeContactActions();
+    });
   }
   function start() {
-    if (placeContactActions()) return;
-    var home = document.querySelector("app-home");
-    if (!home || !window.MutationObserver) return;
-    var observer = new MutationObserver(function () {
-      if (placeContactActions()) observer.disconnect();
-    });
-    observer.observe(home, { childList: true, subtree: true });
+    var root = document.querySelector("app-root") || document.body;
+    if (window.MutationObserver && root) {
+      observer = new MutationObserver(schedulePlacement);
+      observer.observe(root, { childList: true, subtree: true });
+    }
+    placeContactActions();
+    schedulePlacement();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start, { once: true });
