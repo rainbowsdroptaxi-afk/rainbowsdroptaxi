@@ -1,32 +1,36 @@
 <!DOCTYPE html><html lang="en"><head>
   <script>
-    /* Prevent the browser restoring a stale scroll offset after homepage refresh. */
+    /* Keep fresh homepage visits at the top; preserve browser back/forward restoration. */
     (function () {
       if (window.location.pathname !== "/" && window.location.pathname !== "/index.html") return;
-      try {
-        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-      } catch (_) {}
       var navigation = window.performance && window.performance.getEntriesByType
         ? window.performance.getEntriesByType("navigation")[0]
         : null;
-      if (navigation && navigation.type === "reload") {
-        var userMoved = false;
-        var markUserMove = function () { userMoved = true; };
-        ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (type) {
-          window.addEventListener(type, markUserMove, { once: true, passive: true });
+      var isBackForward = navigation && navigation.type === "back_forward";
+      if (isBackForward) return;
+
+      try {
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+      } catch (_) {}
+
+      var userMoved = false;
+      var markUserMove = function () { userMoved = true; };
+      ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function (type) {
+        window.addEventListener(type, markUserMove, { once: true, passive: true });
+      });
+
+      var resetAfterLoad = function () {
+        if (userMoved) return;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      };
+
+      resetAfterLoad();
+      window.addEventListener("pageshow", resetAfterLoad);
+      window.addEventListener("load", function () {
+        [0, 150, 500, 1200, 2000].forEach(function (delay) {
+          window.setTimeout(resetAfterLoad, delay);
         });
-        var resetAfterLoad = function () {
-          if (userMoved) return;
-          window.scrollTo(0, 0);
-        };
-        resetAfterLoad();
-        window.addEventListener("pageshow", resetAfterLoad);
-        window.addEventListener("load", function () {
-          [0, 150, 500, 1200, 2000].forEach(function (delay) {
-            window.setTimeout(resetAfterLoad, delay);
-          });
-        }, { once: true });
-      }
+      }, { once: true });
     })();
   </script>
   <meta charset="utf-8">
