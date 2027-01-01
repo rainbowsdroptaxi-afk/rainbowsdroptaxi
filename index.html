@@ -578,3 +578,49 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 </script>
 
 </body></html>
+
+
+<style id="rdt-home-contact-about-mobile-fix">
+/* Homepage-only mobile correction: keep contact actions with the booking card and prevent floating buttons from covering content. */
+@media (max-width: 767px) {
+  app-home .hero-section.hs-1 .hero-img { overflow: visible !important; }
+  app-home .hero-section.hs-1 .hero-img .rdt-booking-contact-actions {
+    display: flex !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin: 10px auto 0 !important;
+    padding: 0 8px 4px !important;
+  }
+  app-home .hero-section.hs-1 .hero-img .rdt-booking-contact-actions a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+  }
+  app-home .about-area.py-120 {
+    padding-top: 26px !important;
+    padding-bottom: 42px !important;
+    margin-top: 0 !important;
+  }
+  app-home .about-area.py-120 > .container {
+    padding-top: 0 !important;
+  }
+}
+/* The two fixed global contact bubbles otherwise sit on top of the About heading on phones.
+   The booking card's own Call Now and WhatsApp links remain available. */
+@media (max-width: 767px) {
+  body:has(app-home) .whatsapp,
+  body:has(app-home) .phone {
+    display: none !important;
+  }
+}
+</style>
