@@ -611,4 +611,59 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 }
 </style>
 
+
+<style id="rdt-home-whatsapp-icon-style">
+@media (max-width: 991.98px) {
+  app-home .rdt-booking-contact-actions .rdt-whatsapp-inline-icon {
+    display:inline-block!important;
+    width:22px!important;
+    height:22px!important;
+    vertical-align:-4px!important;
+    margin-right:7px!important;
+    fill:currentColor!important;
+    flex:0 0 auto!important;
+  }
+}
+</style>
+<script id="rdt-home-whatsapp-icon-fix">
+(function () {
+  function addWhatsAppIcon() {
+    var home = document.querySelector("app-home");
+    if (!home) return;
+    var actions = home.querySelector(".rdt-booking-contact-actions");
+    if (!actions) return;
+    var links = actions.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (link.href && link.href.indexOf("wa.me/") !== -1) {
+        var icon = link.querySelector(".rdt-whatsapp-inline-icon");
+        if (!icon) {
+          var oldIcon = link.querySelector("i");
+          var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "rdt-whatsapp-inline-icon");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("aria-hidden", "true");
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M12.04 2C6.52 2 2.03 6.49 2.03 12.01c0 1.77.46 3.49 1.34 5.01L2 22l5.12-1.34a10 10 0 0 0 4.91 1.29h.01c5.52 0 10.01-4.49 10.01-10.01A9.95 9.95 0 0 0 19.12 4.9 9.95 9.95 0 0 0 12.04 2zm0 18.25h-.01a8.27 8.27 0 0 1-4.22-1.16l-.3-.18-3.04.8.81-2.96-.2-.31a8.24 8.24 0 0 1-1.27-4.43c0-4.56 3.71-8.27 8.27-8.27a8.2 8.2 0 0 1 5.85 2.42 8.2 8.2 0 0 1 2.42 5.85c0 4.56-3.71 8.27-8.27 8.27zm4.54-6.19c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.78.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-.1-.74-.67-1.23-1.5-1.37-1.75-.14-.25-.02-.39.11-.52.11-.11.25-.29.37-.43.12-.14.16-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.32-.23.25-.88.86-.88 2.1s.9 2.43 1.02 2.6c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.52.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z");
+          svg.appendChild(path);
+          if (oldIcon) link.replaceChild(svg, oldIcon);
+          else link.insertBefore(svg, link.firstChild);
+        }
+      }
+    }
+  }
+  function start() {
+    addWhatsAppIcon();
+    var home = document.querySelector("app-home");
+    if (home && window.MutationObserver) {
+      var observer = new MutationObserver(addWhatsAppIcon);
+      observer.observe(home, { childList: true, subtree: true });
+      window.setTimeout(function () { observer.disconnect(); }, 20000);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();
+</script>
+
 </body></html>
