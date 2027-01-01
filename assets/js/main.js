@@ -25,6 +25,37 @@
   }, true);
 })();
 
+/* Keep footer policy and information links opening the same canonical pages on every site page. */
+(function () {
+  var footerPaths = {
+    "About Us": "/about",
+    "FAQs": "/faq",
+    "Terms": "/terms",
+    "Luggage Policy": "/luggage-policy",
+    "Cancellation Policy": "/cancellation-policy",
+    "Major Routes": "/major-routes",
+    "Toll Information": "/toll-information",
+    "Refund Policy": "/refund-policy"
+  };
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest
+      ? target.closest("app-footer .footer-bottom-links a, footer .footer-bottom-links a")
+      : null;
+    if (!link) return;
+
+    var label = (link.textContent || "").replace(/\s+/g, " ").trim();
+    var path = footerPaths[label];
+    if (!path) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    window.location.assign("https://www.rainbowsdroptaxi.com" + path);
+  }, true);
+})();
+
 setTimeout(() => {
   /*============================================================
 Template Name   : Edubo
