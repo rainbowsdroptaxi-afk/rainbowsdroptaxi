@@ -380,6 +380,16 @@ app-home .download-area {
   display: none !important;
 }
 </style>
+
+<style id="rdt-homepage-about-top-spacing">
+/* Reduce only the mobile gap before the homepage About Us section. */
+@media (max-width: 767px) {
+  app-home main .about-area.py-120 {
+    padding-top: 12px !important;
+    margin-top: 0 !important;
+  }
+}
+</style>
 </head>
 
 <body>
