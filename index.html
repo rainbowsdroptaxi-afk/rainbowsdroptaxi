@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="utf-8">
   <base href="/">
+  <!-- Keep homepage sections visible if the WOW animation script fails or is delayed. -->
+  <style id="rdt-homepage-wow-fallback">.wow { visibility: visible !important; }</style>
   <style id="rdt-first-paint-layout-guard">
   /* Apply the root layout before the browser's first paint, not after Angular starts. */
   html, body, .page-wraper, app-root, #main-wrapper, app-header, app-home, app-footer {
