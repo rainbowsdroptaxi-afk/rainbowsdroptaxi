@@ -537,20 +537,21 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
 </style>
 
 <script id="rdt-home-contact-actions-placement">
-/* Keep the homepage Call Now and WhatsApp actions inside the booking card, immediately after Get Estimation. */
+/* Re-apply the booking-card contact button placement when Angular hydrates or re-renders the homepage. */
 (function () {
+  var attempts = 0;
+  var maxAttempts = 80;
+  var timer = null;
   function placeContactActions() {
     var home = document.querySelector("app-home");
     if (!home || !window.matchMedia || !window.matchMedia("(max-width: 991.98px)").matches) return false;
-    var actions = home.querySelector(".rdt-booking-contact-actions");
+    var actions = home.querySelector(".rdt-booking-contact-actions") || home.querySelector(".hero-content .hero-btn");
     if (!actions) return false;
-    var buttons = home.querySelectorAll(".hero-img app-booking button, .hero-img app-booking input[type='submit']");
+    var buttons = home.querySelectorAll(".hero-img app-booking button, .hero-img app-booking input[type='submit'], .hero-img app-booking .site-button");
     var estimate = null;
     for (var i = 0; i < buttons.length; i++) {
-      if ((buttons[i].textContent || buttons[i].value || "").trim().toLowerCase().indexOf("get estimation") !== -1) {
-        estimate = buttons[i];
-        break;
-      }
+      var label = (buttons[i].textContent || buttons[i].value || buttons[i].getAttribute("aria-label") || "").trim().toLowerCase();
+      if (label.indexOf("get estimation") !== -1) { estimate = buttons[i]; break; }
     }
     if (!estimate) return false;
     var wrapper = estimate.closest(".filter-wrapper");
@@ -558,7 +559,7 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
     if (actions.parentNode !== wrapper || actions.previousElementSibling !== estimate.closest(".row")) {
       wrapper.appendChild(actions);
     }
-    actions.classList.add("rdt-home-contact-actions-aligned");
+    actions.classList.add("rdt-booking-contact-actions", "rdt-home-contact-actions-aligned");
     actions.style.setProperty("display", "flex", "important");
     actions.style.setProperty("flex-wrap", "wrap", "important");
     actions.style.setProperty("justify-content", "center", "important");
@@ -568,19 +569,31 @@ app-footer .copyright { padding-top:18px!important; padding-bottom:18px!importan
     actions.style.setProperty("padding", "0 8px", "important");
     return true;
   }
+  function retry() {
+    attempts++;
+    if (placeContactActions() || attempts >= maxAttempts) {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+  }
   function start() {
-    var home = document.querySelector("app-home");
-    if (!home || !window.MutationObserver) return;
-    placeContactActions();
-    var observer = new MutationObserver(function () { placeContactActions(); });
-    observer.observe(home, { childList: true, subtree: true });
-    window.addEventListener("resize", placeContactActions, { passive: true });
+    retry();
+    if (!timer) timer = window.setInterval(retry, 250);
+    if (window.MutationObserver && document.body) {
+      var observer = new MutationObserver(function () {
+        if (placeContactActions()) {
+          if (timer) window.clearInterval(timer);
+          timer = null;
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      window.setTimeout(function () { observer.disconnect(); }, 20000);
+    }
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+  window.addEventListener("load", retry, { once: true });
+  window.addEventListener("pageshow", retry);
 })();
 </script>
 
