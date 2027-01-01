@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="utf-8">
   <base href="/">
+  <!-- Keep homepage sections visible if the WOW animation script fails or is delayed. -->
+  <style id="rdt-homepage-wow-fallback">.wow { visibility: visible !important; }</style>
   <script id="rdt-home-refresh-scroll-fix">
     (function () {
       if (window.location.pathname !== "/") return;
